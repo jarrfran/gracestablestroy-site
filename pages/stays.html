@@ -27,7 +27,7 @@
   .gst-stays .gs-btn--ghost{background:transparent;color:inherit;border-color:currentColor}
   .gst-stays .gs-btn--ghost:hover{background:#fff;color:var(--bark);border-color:#fff}
   .gst-stays .gs-btn--airbnb:hover{background:var(--airbnb);border-color:var(--airbnb);color:#fff}
-  .gst-stays .gs-btn .gs-airbnb-mark{height:18px;width:auto}
+  .gst-stays .gs-btn .gs-airbnb-mark{height:18px;width:18px;margin:-2px 2px -2px 0}
   .gst-stays a:focus-visible,.gst-stays button:focus-visible{outline:2px solid var(--taupe);outline-offset:3px}
 
   /* hero: framed photograph, echoing the homepage */
@@ -47,7 +47,8 @@
   .gst-stays .gs-brands .gs-grace{opacity:.8}
   .gst-stays .gs-brands i{width:1px;height:34px;background:var(--line)}
   .gst-stays .gs-brands .gs-airbnb-slot{display:inline-flex;align-items:center;font:500 22px/1 var(--sans);letter-spacing:-.03em;color:var(--airbnb)}
-  .gst-stays .gs-brands .gs-airbnb-slot img{height:32px}
+  .gst-stays .gs-brands .gs-airbnb-slot{gap:8px}
+  .gst-stays .gs-brands .gs-airbnb-slot img{height:30px;width:30px}
   .gst-stays .gs-intro__grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,88px);align-items:end}
   .gst-stays .gs-lede{font-family:var(--serif);font-size:clamp(28px,3.4vw,42px);line-height:1.12;letter-spacing:-.02em;max-width:22em}
   .gst-stays .gs-body{font-size:16px;line-height:1.65;letter-spacing:-.01em;color:rgba(53,45,40,.86);max-width:34em}
@@ -261,15 +262,14 @@
   if (!root || root.dataset.ready) return;
   root.dataset.ready = "1";
 
-  // Airbnb logo: set AIRBNB_LOGO to the official logo file (e.g. IMG + "../brand/airbnb.svg") to show it in the
-  // logo row and inside the Airbnb buttons. Until then the logo row shows the word "Airbnb".
-  var AIRBNB_LOGO = "";
+  // Airbnb icon from Simple Icons (white inside the buttons, Airbnb red in the logo row)
+  var ICON = "https://cdn.simpleicons.org/airbnb/";
   root.querySelectorAll("[data-book]").forEach(function (a) {
     a.href = AIRBNB_URL;
-    if (AIRBNB_LOGO) a.insertAdjacentHTML("afterbegin", '<img class="gs-airbnb-mark" src="' + AIRBNB_LOGO + '" alt="">');
+    a.insertAdjacentHTML("afterbegin", '<img class="gs-airbnb-mark" src="' + ICON + 'ffffff" alt="" width="18" height="18">');
   });
-  if (AIRBNB_LOGO) root.querySelectorAll("[data-airbnb-logo]").forEach(function (el) {
-    el.innerHTML = '<img src="' + AIRBNB_LOGO + '" alt="Airbnb">';
+  root.querySelectorAll("[data-airbnb-logo]").forEach(function (el) {
+    el.insertAdjacentHTML("afterbegin", '<img src="' + ICON + 'FF385C" alt="" width="30" height="30">');
   });
 
   var tiles = [].slice.call(root.querySelectorAll("[data-full]"));
