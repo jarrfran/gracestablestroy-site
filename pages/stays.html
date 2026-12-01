@@ -8,7 +8,7 @@
   .gst-stays{
     --ink:#121212; --bark:#352D28; --taupe:#9C8B7E; --cream:#FFF7EB; --paper:#ffffff; --line:rgba(53,45,40,.16);
     --serif:"Instrument Serif",Georgia,serif; --sans:Roboto,"Helvetica Neue",Arial,sans-serif;
-    --r:12px; --wrap:1264px; --gut:2vw; /* matches Squarespace site width 1264px, gutter 2vw (6vw on mobile) */
+    --airbnb:#FF385C; --r:12px; --wrap:1264px; --gut:2vw; /* matches Squarespace site width 1264px, gutter 2vw (6vw on mobile) */
     position:relative; width:100vw; margin-left:calc(50% - 50vw);
     font-family:var(--sans); color:var(--ink); -webkit-font-smoothing:antialiased;
   }
@@ -26,11 +26,13 @@
   .gst-stays .gs-btn:hover{background:var(--bark);border-color:var(--bark)}
   .gst-stays .gs-btn--ghost{background:transparent;color:inherit;border-color:currentColor}
   .gst-stays .gs-btn--ghost:hover{background:#fff;color:var(--bark);border-color:#fff}
+  .gst-stays .gs-btn--airbnb:hover{background:var(--airbnb);border-color:var(--airbnb);color:#fff}
+  .gst-stays .gs-btn .gs-airbnb-mark{height:18px;width:auto}
   .gst-stays a:focus-visible,.gst-stays button:focus-visible{outline:2px solid var(--taupe);outline-offset:3px}
 
   /* hero: framed photograph, echoing the homepage */
   .gst-stays .gs-hero{position:relative;height:clamp(340px,50vh,500px);display:flex;color:#fff;overflow:hidden;background:var(--bark)}
-  .gst-stays .gs-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+  .gst-stays .gs-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%}
   .gst-stays .gs-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,18,18,.05) 40%,rgba(18,18,18,.5))}
   .gst-stays .gs-frame{position:relative;z-index:1;flex:0 0 auto;margin:clamp(14px,2vw,28px) auto;width:min(var(--wrap),calc(100% - 2*var(--gut)));
     border:1px solid rgba(255,255,255,.75);border-radius:var(--r);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,3vw,40px)}
@@ -39,15 +41,22 @@
   .gst-stays .gs-hero h1{font-size:clamp(52px,8.5vw,120px);line-height:.86;letter-spacing:-.025em;margin-bottom:-.06em}
 
   /* intro */
-  .gst-stays .gs-intro{background:var(--cream);color:var(--bark);padding:clamp(72px,10vw,128px) 0}
-  .gst-stays .gs-intro__grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(40px,7vw,96px);align-items:start}
+  .gst-stays .gs-intro{background:var(--cream);color:var(--bark);padding:clamp(64px,9vw,112px) 0}
+  .gst-stays .gs-brands{display:flex;align-items:center;gap:20px;margin-bottom:clamp(36px,5vw,56px)}
+  .gst-stays .gs-brands img{height:44px;width:auto}
+  .gst-stays .gs-brands .gs-grace{opacity:.8}
+  .gst-stays .gs-brands i{width:1px;height:34px;background:var(--line)}
+  .gst-stays .gs-brands .gs-airbnb-slot{display:inline-flex;align-items:center;font:500 22px/1 var(--sans);letter-spacing:-.03em;color:var(--airbnb)}
+  .gst-stays .gs-brands .gs-airbnb-slot img{height:32px}
+  .gst-stays .gs-intro__grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,88px);align-items:end}
   .gst-stays .gs-lede{font-family:var(--serif);font-size:clamp(28px,3.4vw,42px);line-height:1.12;letter-spacing:-.02em;max-width:22em}
   .gst-stays .gs-body{font-size:16px;line-height:1.65;letter-spacing:-.01em;color:rgba(53,45,40,.86);max-width:34em}
-  .gst-stays .gs-intro .gs-body{margin-top:28px}
-  .gst-stays .gs-facts{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
-  .gst-stays .gs-facts li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px;letter-spacing:-.01em}
-  .gst-stays .gs-facts span:last-child{font-family:var(--serif);font-size:22px;line-height:1;color:var(--bark);text-align:right}
-  .gst-stays .gs-intro .gs-btn{margin-top:32px}
+  .gst-stays .gs-intro .gs-btn{margin-top:24px}
+  .gst-stays .gs-features{list-style:none;margin:clamp(48px,6vw,72px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(20px,3vw,40px)}
+  .gst-stays .gs-features li{border-top:1px solid var(--bark);padding-top:18px}
+  .gst-stays .gs-features b{display:block;font:400 clamp(44px,5vw,64px)/.9 var(--serif);letter-spacing:-.03em;color:var(--taupe)}
+  .gst-stays .gs-features h3{font-size:24px;line-height:1.05;letter-spacing:-.01em;margin-top:12px}
+  .gst-stays .gs-features p{font-size:14.5px;line-height:1.55;color:rgba(53,45,40,.8);margin-top:10px;max-width:24em}
 
   /* gallery */
   .gst-stays .gs-gallery{background:var(--paper);padding:clamp(72px,9vw,120px) 0}
@@ -78,11 +87,21 @@
   .gst-stays .gs-note p{margin-top:10px;font-size:15px;line-height:1.6;color:rgba(255,255,255,.78);max-width:34em}
   .gst-stays .gs-note .gs-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 
-  /* land strip */
-  .gst-stays .gs-land{background:var(--cream);padding:clamp(56px,7vw,96px) 0 0}
-  .gst-stays .gs-strip{display:grid;grid-template-columns:5fr 4fr 5fr;gap:10px;width:min(var(--wrap),calc(100% - 2*var(--gut)));margin:0 auto}
-  .gst-stays .gs-strip img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
-  .gst-stays .gs-strip img:nth-child(2){aspect-ratio:auto;height:100%}
+  /* land: scrolling photo strip */
+  .gst-stays .gs-land{background:var(--cream);padding:clamp(56px,7vw,96px) 0 0;overflow:hidden}
+  .gst-stays .gs-marquee{width:min(var(--wrap),calc(100% - 2*var(--gut)));margin:0 auto;overflow:hidden;border-radius:var(--r)}
+  .gst-stays .gs-track{display:flex;gap:10px;width:max-content}
+  .gst-stays .gs-track img{height:clamp(220px,26vw,340px);width:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r);flex:none}
+  @media (prefers-reduced-motion:no-preference){
+    .gst-stays .gs-track{animation:gsMarquee 70s linear infinite}
+    .gst-stays .gs-marquee:hover .gs-track,.gst-stays .gs-marquee:focus-within .gs-track{animation-play-state:paused}
+    @keyframes gsMarquee{to{transform:translateX(calc(-50% - 5px))}}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .gst-stays .gs-marquee{overflow-x:auto;scroll-snap-type:x mandatory}
+    .gst-stays .gs-track img{scroll-snap-align:start}
+    .gst-stays .gs-track [aria-hidden]{display:none}
+  }
 
   /* close */
   .gst-stays .gs-close{background:var(--cream);color:var(--bark);text-align:center;padding:clamp(72px,10vw,136px) 0 clamp(80px,10vw,140px)}
@@ -122,8 +141,8 @@
     .gst-stays .t1{grid-column:span 2;grid-row:span 1}
     .gst-stays .t2,.gst-stays .t3,.gst-stays .t4,.gst-stays .t5{grid-column:span 1;grid-row:span 1}
     .gst-stays .t6,.gst-stays .t7{grid-column:span 2;grid-row:span 1}
-    .gst-stays .gs-strip{grid-template-columns:1fr 1fr}
-    .gst-stays .gs-strip img:nth-child(2){display:none}
+    .gst-stays .gs-features{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}
+    .gst-stays .gs-intro__grid{align-items:start}
   }
   @media (max-width:520px){
     .gst-stays .gs-frame__top p:first-child{display:none}
@@ -134,9 +153,9 @@
 <div class="gst-stays">
 
   <section class="gs-hero" aria-label="The Hunt Box">
-    <img src="https://jarrfran.github.io/gracestablestroy-site/images/stays/barn-2000.webp"
-         srcset="https://jarrfran.github.io/gracestablestroy-site/images/stays/barn-1000.webp 1000w, https://jarrfran.github.io/gracestablestroy-site/images/stays/barn-2000.webp 2000w"
-         sizes="100vw" alt="The white barn at Grace Stables at golden hour, with the Hunt Box deck above the barn doors" fetchpriority="high">
+    <img src="https://jarrfran.github.io/gracestablestroy-site/images/stays/bedroom-main-2000.webp"
+         srcset="https://jarrfran.github.io/gracestablestroy-site/images/stays/bedroom-main-1000.webp 1000w, https://jarrfran.github.io/gracestablestroy-site/images/stays/bedroom-main-2000.webp 2000w"
+         sizes="100vw" alt="The Hunt Box main bedroom: a timber platform bed beside a wall of windows looking onto the trees" fetchpriority="high">
     <div class="gs-frame">
       <div class="gs-frame__top">
         <p>A private stay above the barn, overlooking the horse pasture.</p>
@@ -147,20 +166,25 @@
   </section>
 
   <section class="gs-intro">
-    <div class="gs-wrap gs-intro__grid">
-      <div>
+    <div class="gs-wrap">
+      <div class="gs-brands">
+        <img class="gs-grace" src="https://images.squarespace-cdn.com/content/v1/6a3d447f7ae90841e3e88851/9b2171f8-1453-442a-94a6-b0f396bae3b0/Grace+Stables_logo_Black.png?format=500w" alt="Grace Stables">
+        <i aria-hidden="true"></i>
+        <span class="gs-airbnb-slot" data-airbnb-logo>Airbnb</span>
+      </div>
+      <div class="gs-intro__grid">
         <p class="gs-lede">In true Irish horsemen fashion, the Hunt Box sits directly above the barn, with a panoramic view of the horse pasture.</p>
-        <p class="gs-body">You are completely connected with the horses and can watch their every movement. It's a beautiful, bright and tranquil place to stay, with lots of windows to enjoy what Grace has to offer from the comfort of your own private space.</p>
+        <div>
+          <p class="gs-body">You are completely connected with the horses and can watch their every movement. It's a beautiful, bright and tranquil place to stay, with lots of windows to enjoy what Grace has to offer from the comfort of your own private space.</p>
+          <a class="gs-btn gs-btn--airbnb" data-book href="#" target="_blank" rel="noopener">Book on Airbnb</a>
+        </div>
       </div>
-      <div>
-        <ul class="gs-facts">
-          <li><span>Bedrooms</span><span>Two</span></li>
-          <li><span>Kitchen</span><span>Large, open</span></li>
-          <li><span>Living</span><span>Open plan</span></li>
-          <li><span>Outlook</span><span>The pasture</span></li>
-        </ul>
-        <a class="gs-btn" data-book href="#" target="_blank" rel="noopener">Book on Airbnb</a>
-      </div>
+      <ul class="gs-features">
+        <li><b>2</b><h3>Bedrooms</h3><p>A main bedroom with a timber platform bed and a wall of windows, and a second room under twin skylights.</p></li>
+        <li><b>1</b><h3>Bath</h3><p>A freestanding soaking tub set in front of a tall window, plus a rain shower.</p></li>
+        <li><b>1</b><h3>Open-concept kitchen</h3><p>Fully stocked, with a butcher-block island that opens onto the living space.</p></li>
+        <li><b>360°</b><h3>Views of the pasture</h3><p>Windows on every side and a private deck looking over the horses.</p></li>
+      </ul>
     </div>
   </section>
 
@@ -200,11 +224,9 @@
     </div>
   </section>
 
-  <section class="gs-land" aria-label="The pasture">
-    <div class="gs-strip">
-      <img loading="lazy" src="https://jarrfran.github.io/gracestablestroy-site/images/stays/three-horses-1000.webp" alt="Three horses grazing in the green pasture">
-      <img loading="lazy" src="https://jarrfran.github.io/gracestablestroy-site/images/stays/paddock-sunset-1000.webp" alt="Two horses grazing at sunset behind a wooden fence">
-      <img loading="lazy" src="https://jarrfran.github.io/gracestablestroy-site/images/stays/pasture-1000.webp" alt="Horses spread across the hillside pasture below the woods">
+  <section class="gs-land" aria-label="Photos of the pasture and barn">
+    <div class="gs-marquee" tabindex="0" aria-label="Scrolling photos of the pasture and barn. Hover or focus to pause.">
+      <div class="gs-track"><img loading="lazy" src="https://jarrfran.github.io/gracestablestroy-site/images/stays/three-horses-1000.webp" alt="Three horses grazing in the green pasture"><img loading="lazy" src="https://jarrfran.github.io/gracestablestroy-site/images/stays/barn-road-1000.webp" alt="The white barn on the hill above the pasture fence"><img loading="lazy" src="https://jarrfran.github.io/gracestablestroy-site/images/stays/paddock-sunset-1000.webp" alt="Two horses grazing at sunset behind a wooden fence"><img loading="lazy" src="https://jarrfran.github.io/gracestablestroy-site/images/stays/barn-1000.webp" alt="The barn at golden hour, with the Hunt Box deck above the doors"><img loading="lazy" src="https://jarrfran.github.io/gracestablestroy-site/images/stays/pasture-1000.webp" alt="Horses spread across the hillside pasture below the woods"><img loading="lazy" src="https://jarrfran.github.io/gracestablestroy-site/images/stays/barn-front-1000.webp" alt="The barn entrance with flower beds and a picnic table"><img loading="lazy" src="https://jarrfran.github.io/gracestablestroy-site/images/stays/barn-wide-1000.webp" alt="The barn and paddock at the edge of the woods"><img loading="lazy" src="https://jarrfran.github.io/gracestablestroy-site/images/stays/three-horses-1000.webp" alt="" aria-hidden="true"><img loading="lazy" src="https://jarrfran.github.io/gracestablestroy-site/images/stays/barn-road-1000.webp" alt="" aria-hidden="true"><img loading="lazy" src="https://jarrfran.github.io/gracestablestroy-site/images/stays/paddock-sunset-1000.webp" alt="" aria-hidden="true"><img loading="lazy" src="https://jarrfran.github.io/gracestablestroy-site/images/stays/barn-1000.webp" alt="" aria-hidden="true"><img loading="lazy" src="https://jarrfran.github.io/gracestablestroy-site/images/stays/pasture-1000.webp" alt="" aria-hidden="true"><img loading="lazy" src="https://jarrfran.github.io/gracestablestroy-site/images/stays/barn-front-1000.webp" alt="" aria-hidden="true"><img loading="lazy" src="https://jarrfran.github.io/gracestablestroy-site/images/stays/barn-wide-1000.webp" alt="" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -212,7 +234,7 @@
     <div class="gs-wrap">
       <h2 id="gs-stay">Stay at Grace.</h2>
       <p>The Hunt Box is booked through Airbnb. Check dates and reserve your stay there.</p>
-      <a class="gs-btn" data-book href="#" target="_blank" rel="noopener">Check availability on Airbnb</a>
+      <a class="gs-btn gs-btn--airbnb" data-book href="#" target="_blank" rel="noopener">Check availability on Airbnb</a>
     </div>
   </section>
 
@@ -236,7 +258,16 @@
   if (!root || root.dataset.ready) return;
   root.dataset.ready = "1";
 
-  root.querySelectorAll("[data-book]").forEach(function (a) { a.href = AIRBNB_URL; });
+  // Airbnb logo: set AIRBNB_LOGO to the official logo file (e.g. IMG + "../brand/airbnb.svg") to show it in the
+  // logo row and inside the Airbnb buttons. Until then the logo row shows the word "Airbnb".
+  var AIRBNB_LOGO = "";
+  root.querySelectorAll("[data-book]").forEach(function (a) {
+    a.href = AIRBNB_URL;
+    if (AIRBNB_LOGO) a.insertAdjacentHTML("afterbegin", '<img class="gs-airbnb-mark" src="' + AIRBNB_LOGO + '" alt="">');
+  });
+  if (AIRBNB_LOGO) root.querySelectorAll("[data-airbnb-logo]").forEach(function (el) {
+    el.innerHTML = '<img src="' + AIRBNB_LOGO + '" alt="Airbnb">';
+  });
 
   var tiles = [].slice.call(root.querySelectorAll("[data-full]"));
   var dlg = root.querySelector("dialog"), big = dlg.querySelector("img"), cap = dlg.querySelector("p"), i = 0;
