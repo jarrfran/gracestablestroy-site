@@ -8,7 +8,7 @@
   .gst-stays{
     --ink:#121212; --bark:#352D28; --taupe:#9C8B7E; --cream:#FFF7EB; --paper:#ffffff; --line:rgba(53,45,40,.16);
     --serif:"Instrument Serif",Georgia,serif; --sans:Roboto,"Helvetica Neue",Arial,sans-serif;
-    --r:12px; --wrap:1180px; --gut:clamp(20px,5vw,48px);
+    --r:12px; --wrap:1264px; --gut:2vw; /* matches Squarespace site width 1264px, gutter 2vw (6vw on mobile) */
     position:relative; width:100vw; margin-left:calc(50% - 50vw);
     font-family:var(--sans); color:var(--ink); -webkit-font-smoothing:antialiased;
   }
@@ -17,7 +17,7 @@
   .gst-stays img{display:block;max-width:100%}
   .gst-stays p{margin:0}
   .gst-stays h1,.gst-stays h2,.gst-stays h3{font-family:var(--serif);font-weight:400;margin:0;color:inherit}
-  .gst-stays .gs-wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+  .gst-stays .gs-wrap{width:min(var(--wrap),calc(100% - 2*var(--gut)));margin:0 auto}
 
   /* buttons: same shape as the homepage buttons */
   .gst-stays .gs-btn{display:inline-flex;align-items:center;gap:.5em;font:500 15px/1 var(--sans);letter-spacing:-.02em;
@@ -32,7 +32,7 @@
   .gst-stays .gs-hero{position:relative;height:clamp(340px,50vh,500px);display:flex;color:#fff;overflow:hidden;background:var(--bark)}
   .gst-stays .gs-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
   .gst-stays .gs-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,18,18,.05) 40%,rgba(18,18,18,.5))}
-  .gst-stays .gs-frame{position:relative;z-index:1;flex:1;margin:clamp(14px,2.4vw,28px) auto;width:calc(100% - 2*clamp(14px,2.4vw,28px));max-width:calc(var(--wrap) - 2*var(--gut) + 80px);
+  .gst-stays .gs-frame{position:relative;z-index:1;flex:1;margin:clamp(14px,2vw,28px) auto;width:min(var(--wrap),calc(100% - 2*var(--gut)));
     border:1px solid rgba(255,255,255,.75);border-radius:var(--r);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,3vw,40px)}
   .gst-stays .gs-frame__top{display:flex;justify-content:space-between;gap:24px;font-size:14px;line-height:1.35;letter-spacing:-.02em;max-width:100%}
   .gst-stays .gs-frame__top p:first-child{max-width:15em}
@@ -80,7 +80,7 @@
 
   /* land strip */
   .gst-stays .gs-land{background:var(--cream);padding:clamp(56px,7vw,96px) 0 0}
-  .gst-stays .gs-strip{display:grid;grid-template-columns:5fr 4fr 5fr;gap:10px;padding:0 10px}
+  .gst-stays .gs-strip{display:grid;grid-template-columns:5fr 4fr 5fr;gap:10px;width:min(var(--wrap),calc(100% - 2*var(--gut)));margin:0 auto}
   .gst-stays .gs-strip img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
   .gst-stays .gs-strip img:nth-child(2){aspect-ratio:auto;height:100%}
 
@@ -110,6 +110,9 @@
     @keyframes gsRise{from{opacity:0;transform:translateY(.12em)}to{opacity:1;transform:none}}
   }
 
+  @media (max-width:767px){
+    .gst-stays{--gut:6vw}
+  }
   @media (max-width:860px){
     .gst-stays .gs-intro__grid,.gst-stays .gs-morning__grid{grid-template-columns:1fr}
     .gst-stays .gs-morning figure{aspect-ratio:4/3}
