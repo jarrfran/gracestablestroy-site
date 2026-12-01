@@ -173,6 +173,8 @@ body:has(.gst-page){overflow-x:clip}
 /* spaces: three photo cards */
 .gst-page .gs-spaces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
 .gst-page .gs-spaces figure{margin:0}
+.gst-page .gs-spaces--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gst-page .gs-spaces--2 img{aspect-ratio:3/2}
 .gst-page .gs-spaces img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
 .gst-page .gs-spaces h3{font-size:30px;line-height:1;letter-spacing:-.01em;margin-top:20px}
 .gst-page .gs-spaces p{font-size:15px;line-height:1.6;color:rgba(53,45,40,.8);margin-top:10px;max-width:26em}
@@ -213,7 +215,7 @@ body:has(.gst-page){overflow-x:clip}
   .gst-page .gs-intro__grid,.gst-page .gs-morning__grid,.gst-page .gs-where__grid,.gst-page .gs-split__grid,.gst-page .gs-split--flip .gs-split__grid,.gst-page .gs-rule{grid-template-columns:1fr}
   .gst-page .gs-split--flip figure{order:0}
   .gst-page .gs-split figure{aspect-ratio:4/3}
-  .gst-page .gs-spaces{grid-template-columns:1fr}
+  .gst-page .gs-spaces,.gst-page .gs-spaces--2{grid-template-columns:1fr}
   .gst-page .gs-spaces img{aspect-ratio:4/3}
   .gst-page .gs-kinds li{flex-direction:column;gap:6px}
   .gst-page .gs-kinds span{text-align:left}
