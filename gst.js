@@ -42,14 +42,14 @@
     };
     setHead(); window.addEventListener("resize", setHead); setTimeout(setHead, 600);
     // background video in a hero: data-video="URL of .mp4" (the hero photo stays as the poster/fallback)
-    root.querySelectorAll(".gs-hero[data-video]").forEach(function (h) {
+    root.querySelectorAll("[data-video]").forEach(function (h) {
       var src = h.getAttribute("data-video"); if (!src) return;
       var img = h.querySelector("img"), reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reduce) return;
       var v = document.createElement("video");
       v.src = src; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
       if (img) v.poster = img.currentSrc || img.src;
-      h.insertBefore(v, h.firstChild.nextSibling);
+      if (img) img.insertAdjacentElement("afterend", v); else h.insertBefore(v, h.firstChild);
       v.addEventListener("playing", function () { if (img) img.style.visibility = "hidden"; });
     });
     root.querySelectorAll("[data-year]").forEach(function (y) { y.textContent = new Date().getFullYear(); });

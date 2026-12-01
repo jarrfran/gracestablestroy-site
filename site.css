@@ -260,3 +260,12 @@ body:has(.gst-page){overflow-x:clip}
 .gst-page .gs-foot__top{grid-template-columns:1fr 1fr}
 .gst-page .gs-foot__brand{grid-column:1/-1}
 }
+
+/* closing section over a background video */
+.gst-page .gs-close--video{position:relative;overflow:hidden;color:#fff;background:var(--bark);padding:clamp(120px,16vw,220px) 0}
+.gst-page .gs-close--video .gs-bg,.gst-page .gs-close--video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gst-page .gs-close--video::after{content:"";position:absolute;inset:0;background:rgba(18,18,18,.45)}
+.gst-page .gs-close--video .gs-wrap{position:relative;z-index:1}
+.gst-page .gs-close--video p{color:rgba(255,255,255,.88)}
+.gst-page .gs-close--video .gs-btn--line{color:#fff;border-color:#fff}
+.gst-page .gs-close--video .gs-btn--line:hover{background:#fff;color:var(--bark)}
