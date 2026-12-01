@@ -1,0 +1,261 @@
+<!-- Stays page: The Hunt Box. Loaded into <div data-gst="stays"> by gst.js.
+     To change the Airbnb link, edit AIRBNB_URL in the script at the bottom. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Roboto:wght@400;500&display=swap">
+
+<style>
+  .gst-stays{
+    --ink:#121212; --bark:#352D28; --taupe:#9C8B7E; --cream:#FFF7EB; --paper:#ffffff; --line:rgba(53,45,40,.16);
+    --serif:"Instrument Serif",Georgia,serif; --sans:Roboto,"Helvetica Neue",Arial,sans-serif;
+    --r:12px; --wrap:1180px; --gut:clamp(20px,5vw,48px);
+    position:relative; width:100vw; margin-left:calc(50% - 50vw);
+    font-family:var(--sans); color:var(--ink); -webkit-font-smoothing:antialiased;
+  }
+  body:has(.gst-stays){overflow-x:clip}
+  .gst-stays *,.gst-stays *::before,.gst-stays *::after{box-sizing:border-box}
+  .gst-stays img{display:block;max-width:100%}
+  .gst-stays p{margin:0}
+  .gst-stays h1,.gst-stays h2,.gst-stays h3{font-family:var(--serif);font-weight:400;margin:0;color:inherit}
+  .gst-stays .gs-wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+
+  /* buttons: same shape as the homepage buttons */
+  .gst-stays .gs-btn{display:inline-flex;align-items:center;gap:.5em;font:500 15px/1 var(--sans);letter-spacing:-.02em;
+    text-decoration:none;padding:15px 24px;border-radius:var(--r);border:1px solid var(--taupe);background:var(--taupe);color:#fff;
+    transition:background-color .2s,color .2s,border-color .2s}
+  .gst-stays .gs-btn:hover{background:var(--bark);border-color:var(--bark)}
+  .gst-stays .gs-btn--ghost{background:transparent;color:inherit;border-color:currentColor}
+  .gst-stays .gs-btn--ghost:hover{background:#fff;color:var(--bark);border-color:#fff}
+  .gst-stays a:focus-visible,.gst-stays button:focus-visible{outline:2px solid var(--taupe);outline-offset:3px}
+
+  /* hero: framed photograph, echoing the homepage */
+  .gst-stays .gs-hero{position:relative;min-height:min(92vh,880px);display:flex;color:#fff;overflow:hidden;background:var(--bark)}
+  .gst-stays .gs-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+  .gst-stays .gs-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,18,18,.05) 40%,rgba(18,18,18,.5))}
+  .gst-stays .gs-frame{position:relative;z-index:1;flex:1;margin:clamp(14px,2.4vw,28px) auto;width:calc(100% - 2*clamp(14px,2.4vw,28px));max-width:calc(var(--wrap) - 2*var(--gut) + 80px);
+    border:1px solid rgba(255,255,255,.75);border-radius:var(--r);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,3vw,40px)}
+  .gst-stays .gs-frame__top{display:flex;justify-content:space-between;gap:24px;font-size:14px;line-height:1.35;letter-spacing:-.02em;max-width:100%}
+  .gst-stays .gs-frame__top p:first-child{max-width:15em}
+  .gst-stays .gs-hero h1{font-size:clamp(64px,13vw,184px);line-height:.86;letter-spacing:-.025em;margin-bottom:-.06em}
+
+  /* intro */
+  .gst-stays .gs-intro{background:var(--cream);color:var(--bark);padding:clamp(72px,10vw,128px) 0}
+  .gst-stays .gs-intro__grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(40px,7vw,96px);align-items:start}
+  .gst-stays .gs-lede{font-family:var(--serif);font-size:clamp(28px,3.4vw,42px);line-height:1.12;letter-spacing:-.02em;max-width:22em}
+  .gst-stays .gs-body{font-size:16px;line-height:1.65;letter-spacing:-.01em;color:rgba(53,45,40,.86);max-width:34em}
+  .gst-stays .gs-intro .gs-body{margin-top:28px}
+  .gst-stays .gs-facts{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+  .gst-stays .gs-facts li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px;letter-spacing:-.01em}
+  .gst-stays .gs-facts span:last-child{font-family:var(--serif);font-size:22px;line-height:1;color:var(--bark);text-align:right}
+  .gst-stays .gs-intro .gs-btn{margin-top:32px}
+
+  /* gallery */
+  .gst-stays .gs-gallery{background:var(--paper);padding:clamp(72px,9vw,120px) 0}
+  .gst-stays .gs-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(28px,4vw,44px);color:var(--bark)}
+  .gst-stays .gs-head h2{font-size:clamp(44px,6vw,72px);line-height:.95;letter-spacing:-.02em;color:var(--taupe)}
+  .gst-stays .gs-head p{font-size:14px;color:rgba(53,45,40,.7);max-width:22em;text-align:right}
+  .gst-stays .gs-grid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(150px,17vw,220px);gap:10px}
+  .gst-stays .gs-tile{position:relative;padding:0;border:0;border-radius:var(--r);overflow:hidden;cursor:zoom-in;background:var(--cream)}
+  .gst-stays .gs-tile img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .gst-stays .gs-tile:hover img{transform:scale(1.025)}
+  .gst-stays .gs-tile figcaption{position:absolute;left:14px;bottom:12px;font:400 20px/1 var(--serif);color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.45);letter-spacing:-.01em}
+  .gst-stays .t1{grid-column:span 4;grid-row:span 2}
+  .gst-stays .t2{grid-column:span 2;grid-row:span 2}
+  .gst-stays .t3,.gst-stays .t4,.gst-stays .t5{grid-column:span 2;grid-row:span 1}
+  .gst-stays .t6{grid-column:span 3;grid-row:span 2}
+  .gst-stays .t7{grid-column:span 3;grid-row:span 2}
+
+  /* mornings */
+  .gst-stays .gs-morning{background:var(--bark);color:#fff;padding:clamp(72px,10vw,128px) 0}
+  .gst-stays .gs-morning__grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(36px,6vw,88px);align-items:center}
+  .gst-stays .gs-morning figure{margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5}
+  .gst-stays .gs-morning figure img{width:100%;height:100%;object-fit:cover;object-position:72% 50%}
+  .gst-stays .gs-morning h2{font-size:clamp(44px,5.6vw,72px);line-height:.95;letter-spacing:-.02em}
+  .gst-stays .gs-morning .gs-body{color:rgba(255,255,255,.82);margin-top:24px}
+  .gst-stays .gs-note{margin-top:36px;padding:24px 0 0;border-top:1px solid rgba(255,255,255,.22)}
+  .gst-stays .gs-note h3{font-size:28px;line-height:1.05;letter-spacing:-.01em;color:#E9DCCF}
+  .gst-stays .gs-note p{margin-top:10px;font-size:15px;line-height:1.6;color:rgba(255,255,255,.78);max-width:34em}
+  .gst-stays .gs-note .gs-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+
+  /* land strip */
+  .gst-stays .gs-land{background:var(--cream);padding:clamp(56px,7vw,96px) 0 0}
+  .gst-stays .gs-strip{display:grid;grid-template-columns:5fr 4fr 5fr;gap:10px;padding:0 10px}
+  .gst-stays .gs-strip img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
+  .gst-stays .gs-strip img:nth-child(2){aspect-ratio:auto;height:100%}
+
+  /* close */
+  .gst-stays .gs-close{background:var(--cream);color:var(--bark);text-align:center;padding:clamp(72px,10vw,136px) 0 clamp(80px,10vw,140px)}
+  .gst-stays .gs-close h2{font-size:clamp(56px,9vw,128px);line-height:.9;letter-spacing:-.025em}
+  .gst-stays .gs-close p{margin:22px auto 0;font-size:16px;line-height:1.6;max-width:30em;color:rgba(53,45,40,.8)}
+  .gst-stays .gs-close .gs-btn{margin-top:34px}
+
+  /* lightbox */
+  .gst-stays dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh;margin:0}
+  .gst-stays dialog::backdrop{background:rgba(18,18,18,.92)}
+  .gst-stays .gs-lb{position:relative;width:100%;height:100%;display:grid;place-items:center;padding:56px clamp(12px,6vw,96px)}
+  .gst-stays .gs-lb img{max-width:100%;max-height:calc(100vh - 140px);border-radius:var(--r);object-fit:contain}
+  .gst-stays .gs-lb p{position:absolute;left:0;right:0;bottom:22px;text-align:center;color:#fff;font:400 22px/1 var(--serif)}
+  .gst-stays .gs-lb button{position:absolute;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;width:46px;height:46px;font:400 20px/1 var(--sans);cursor:pointer}
+  .gst-stays .gs-lb button:hover{background:rgba(255,255,255,.22)}
+  .gst-stays .gs-lb .x{top:16px;right:16px}
+  .gst-stays .gs-lb .prev{left:16px;top:50%;transform:translateY(-50%)}
+  .gst-stays .gs-lb .next{right:16px;top:50%;transform:translateY(-50%)}
+
+  /* one moment of motion: the hero settles in */
+  @media (prefers-reduced-motion:no-preference){
+    .gst-stays .gs-hero img{animation:gsSettle 2.4s cubic-bezier(.2,.7,.2,1) both}
+    .gst-stays .gs-hero h1{animation:gsRise 1.2s .25s cubic-bezier(.2,.7,.2,1) both}
+    @keyframes gsSettle{from{transform:scale(1.06)}to{transform:none}}
+    @keyframes gsRise{from{opacity:0;transform:translateY(.12em)}to{opacity:1;transform:none}}
+  }
+
+  @media (max-width:860px){
+    .gst-stays .gs-intro__grid,.gst-stays .gs-morning__grid{grid-template-columns:1fr}
+    .gst-stays .gs-morning figure{aspect-ratio:4/3}
+    .gst-stays .gs-head{flex-direction:column;align-items:start}
+    .gst-stays .gs-head p{text-align:left}
+    .gst-stays .gs-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:42vw}
+    .gst-stays .t1{grid-column:span 2;grid-row:span 1}
+    .gst-stays .t2,.gst-stays .t3,.gst-stays .t4,.gst-stays .t5{grid-column:span 1;grid-row:span 1}
+    .gst-stays .t6,.gst-stays .t7{grid-column:span 2;grid-row:span 1}
+    .gst-stays .gs-strip{grid-template-columns:1fr 1fr}
+    .gst-stays .gs-strip img:nth-child(2){display:none}
+  }
+  @media (max-width:520px){
+    .gst-stays .gs-frame__top p:first-child{display:none}
+    .gst-stays .gs-frame__top{justify-content:flex-end}
+  }
+</style>
+
+<div class="gst-stays">
+
+  <section class="gs-hero" aria-label="The Hunt Box">
+    <img src="https://jarrfran.github.io/gracestablestroy-site/images/stays/barn-2000.webp"
+         srcset="https://jarrfran.github.io/gracestablestroy-site/images/stays/barn-1000.webp 1000w, https://jarrfran.github.io/gracestablestroy-site/images/stays/barn-2000.webp 2000w"
+         sizes="100vw" alt="The white barn at Grace Stables at golden hour, with the Hunt Box deck above the barn doors" fetchpriority="high">
+    <div class="gs-frame">
+      <div class="gs-frame__top">
+        <p>A private stay above the barn, overlooking the horse pasture.</p>
+        <p>Troy, NY</p>
+      </div>
+      <h1>The Hunt Box.</h1>
+    </div>
+  </section>
+
+  <section class="gs-intro">
+    <div class="gs-wrap gs-intro__grid">
+      <div>
+        <p class="gs-lede">In true Irish horsemen fashion, the Hunt Box sits directly above the barn, with a panoramic view of the horse pasture.</p>
+        <p class="gs-body">You are completely connected with the horses and can watch their every movement. It's a beautiful, bright and tranquil place to stay, with lots of windows to enjoy what Grace has to offer from the comfort of your own private space.</p>
+      </div>
+      <div>
+        <ul class="gs-facts">
+          <li><span>Bedrooms</span><span>Two</span></li>
+          <li><span>Kitchen</span><span>Large, open</span></li>
+          <li><span>Living</span><span>Open plan</span></li>
+          <li><span>Outlook</span><span>The pasture</span></li>
+        </ul>
+        <a class="gs-btn" data-book href="#" target="_blank" rel="noopener">Book on Airbnb</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="gs-gallery" aria-labelledby="gs-inside">
+    <div class="gs-wrap">
+      <div class="gs-head">
+        <h2 id="gs-inside">Inside</h2>
+        <p>Two bedrooms, a large kitchen and an open living space, all filled with light.</p>
+      </div>
+      <div class="gs-grid">
+        <figure class="gs-tile t1" style="margin:0"><button style="all:unset;display:block;width:100%;height:100%;cursor:zoom-in" data-full="living-kitchen" aria-label="View larger: Kitchen and living space"><img loading="lazy" src="https://jarrfran.github.io/gracestablestroy-site/images/stays/living-kitchen-1000.webp" srcset="https://jarrfran.github.io/gracestablestroy-site/images/stays/living-kitchen-1000.webp 1000w, https://jarrfran.github.io/gracestablestroy-site/images/stays/living-kitchen-2000.webp 2000w" sizes="(max-width:860px) 100vw, 66vw" alt="Open kitchen with butcher-block island, bar stools and a farmhouse table"></button><figcaption>Kitchen and living</figcaption></figure>
+        <figure class="gs-tile t2" style="margin:0"><button style="all:unset;display:block;width:100%;height:100%;cursor:zoom-in" data-full="bedroom-main" aria-label="View larger: Main bedroom"><img loading="lazy" src="https://jarrfran.github.io/gracestablestroy-site/images/stays/bedroom-main-1000.webp" alt="Main bedroom with a timber bed frame and a wall of windows onto the trees"></button><figcaption>Main bedroom</figcaption></figure>
+        <figure class="gs-tile t3" style="margin:0"><button style="all:unset;display:block;width:100%;height:100%;cursor:zoom-in" data-full="bath" aria-label="View larger: Bath"><img loading="lazy" src="https://jarrfran.github.io/gracestablestroy-site/images/stays/bath-1000.webp" alt="Freestanding soaking tub in front of a tall window"></button><figcaption>The bath</figcaption></figure>
+        <figure class="gs-tile t4" style="margin:0"><button style="all:unset;display:block;width:100%;height:100%;cursor:zoom-in" data-full="bedroom-loft" aria-label="View larger: Second bedroom"><img loading="lazy" src="https://jarrfran.github.io/gracestablestroy-site/images/stays/bedroom-loft-1000.webp" alt="Second bedroom with two skylight windows and a horse portrait"></button><figcaption>Second bedroom</figcaption></figure>
+        <figure class="gs-tile t5" style="margin:0"><button style="all:unset;display:block;width:100%;height:100%;cursor:zoom-in" data-full="kitchen-galley" aria-label="View larger: Kitchen"><img loading="lazy" src="https://jarrfran.github.io/gracestablestroy-site/images/stays/kitchen-galley-1000.webp" alt="Kitchen with white cabinets, farmhouse sink and a coffee nook under a skylight"></button><figcaption>Coffee nook</figcaption></figure>
+        <figure class="gs-tile t6" style="margin:0"><button style="all:unset;display:block;width:100%;height:100%;cursor:zoom-in" data-full="kitchen-island" aria-label="View larger: Kitchen island"><img loading="lazy" src="https://jarrfran.github.io/gracestablestroy-site/images/stays/kitchen-island-1000.webp" alt="Kitchen island looking out through glass doors to the deck and the horses"></button><figcaption>Out to the deck</figcaption></figure>
+        <figure class="gs-tile t7" style="margin:0"><button style="all:unset;display:block;width:100%;height:100%;cursor:zoom-in" data-full="deck-exterior" aria-label="View larger: The deck"><img loading="lazy" src="https://jarrfran.github.io/gracestablestroy-site/images/stays/deck-exterior-1000.webp" alt="The Hunt Box deck built onto the gable of the white barn"></button><figcaption>The deck</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="gs-morning" aria-labelledby="gs-mornings">
+    <div class="gs-wrap gs-morning__grid">
+      <figure><img loading="lazy" src="https://jarrfran.github.io/gracestablestroy-site/images/stays/deck-view-1000.webp" srcset="https://jarrfran.github.io/gracestablestroy-site/images/stays/deck-view-1000.webp 1000w, https://jarrfran.github.io/gracestablestroy-site/images/stays/deck-view-2000.webp 2000w" sizes="(max-width:860px) 100vw, 55vw" alt="Outdoor sofa on the deck, looking over the paddock where the horses are eating hay"></figure>
+      <div>
+        <h2 id="gs-mornings">Mornings with the horses</h2>
+        <p class="gs-body">Enjoy your morning cup of coffee overlooking the horses, then go down and say hello at the fence line. You can even take a private lesson.</p>
+        <div class="gs-note">
+          <h3>Booking a lesson</h3>
+          <p>Please reach out to us in advance. Lessons are weather dependent, and stays booked December through March may not have availability to ride.</p>
+          <div class="gs-actions">
+            <a class="gs-btn gs-btn--ghost" href="tel:+15189372738">Call (518) 937-2738</a>
+            <a class="gs-btn gs-btn--ghost" href="/#contact">Send us a message</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gs-land" aria-label="The pasture">
+    <div class="gs-strip">
+      <img loading="lazy" src="https://jarrfran.github.io/gracestablestroy-site/images/stays/three-horses-1000.webp" alt="Three horses grazing in the green pasture">
+      <img loading="lazy" src="https://jarrfran.github.io/gracestablestroy-site/images/stays/paddock-sunset-1000.webp" alt="Two horses grazing at sunset behind a wooden fence">
+      <img loading="lazy" src="https://jarrfran.github.io/gracestablestroy-site/images/stays/pasture-1000.webp" alt="Horses spread across the hillside pasture below the woods">
+    </div>
+  </section>
+
+  <section class="gs-close" aria-labelledby="gs-stay">
+    <div class="gs-wrap">
+      <h2 id="gs-stay">Stay at Grace.</h2>
+      <p>The Hunt Box is booked through Airbnb. Check dates and reserve your stay there.</p>
+      <a class="gs-btn" data-book href="#" target="_blank" rel="noopener">Check availability on Airbnb</a>
+    </div>
+  </section>
+
+  <dialog class="gs-dialog" aria-label="Photo viewer">
+    <div class="gs-lb">
+      <img alt="">
+      <p></p>
+      <button class="prev" type="button" aria-label="Previous photo">&#8249;</button>
+      <button class="next" type="button" aria-label="Next photo">&#8250;</button>
+      <button class="x" type="button" aria-label="Close">&#10005;</button>
+    </div>
+  </dialog>
+</div>
+
+<script>
+(function () {
+  var AIRBNB_URL = "https://www.airbnb.com/s/Troy--NY/homes?query=Irish-Inspired%20Hunt%20Box%20Retreat";
+  var IMG = "https://jarrfran.github.io/gracestablestroy-site/images/stays/";
+  var root = document.currentScript ? document.currentScript.previousElementSibling : null;
+  if (!root || !root.classList.contains("gst-stays")) root = document.querySelector(".gst-stays");
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = "1";
+
+  root.querySelectorAll("[data-book]").forEach(function (a) { a.href = AIRBNB_URL; });
+
+  var tiles = [].slice.call(root.querySelectorAll("[data-full]"));
+  var dlg = root.querySelector("dialog"), big = dlg.querySelector("img"), cap = dlg.querySelector("p"), i = 0;
+  function show(n) {
+    i = (n + tiles.length) % tiles.length;
+    var t = tiles[i];
+    big.src = IMG + t.dataset.full + "-2000.webp";
+    big.alt = t.querySelector("img").alt;
+    cap.textContent = t.parentNode.querySelector("figcaption").textContent;
+  }
+  tiles.forEach(function (t, n) {
+    t.addEventListener("click", function () {
+      show(n);
+      if (dlg.showModal) dlg.showModal(); else window.open(big.src, "_blank");
+    });
+  });
+  dlg.querySelector(".prev").onclick = function () { show(i - 1); };
+  dlg.querySelector(".next").onclick = function () { show(i + 1); };
+  dlg.querySelector(".x").onclick = function () { dlg.close(); };
+  dlg.addEventListener("click", function (e) { if (e.target === dlg || e.target.classList.contains("gs-lb")) dlg.close(); });
+  dlg.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") show(i - 1);
+    if (e.key === "ArrowRight") show(i + 1);
+  });
+})();
+</script>
