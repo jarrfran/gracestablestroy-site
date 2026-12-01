@@ -1,14 +1,22 @@
-/* Grace's Table Stroy (gracestablestroy.com) page loader.
+/* Grace Stables (gracestablestroy.com) page loader.
    A Squarespace Code Block holds one line:
      <div data-gst="PAGE"></div><script src="https://jarrfran.github.io/gracestablestroy-site/gst.js"></script>
-   This file finds every [data-gst] placeholder and fills it with pages/PAGE.html from this repo.
+   This file loads the shared fonts and styles (site.css), fills every [data-gst] placeholder with
+   pages/PAGE.html, and runs the shared behaviour: scroll reveals, count-ups, the photo viewer and Airbnb icons.
    Edit or add files in pages/; the live site picks up changes within a few minutes. */
 (function () {
   if (window.__gstLoader) { window.__gstLoader(); return; }
 
   var me = document.currentScript && document.currentScript.src;
   var BASE = me ? me.replace(/[^\/]*(\?.*)?$/, "") : "https://jarrfran.github.io/gracestablestroy-site/";
-  var bust = Math.floor(Date.now() / 12e4); // refresh cached pages every 2 minutes
+  var bust = Math.floor(Date.now() / 12e4); // refresh cached files every 2 minutes
+
+  function addCSS(href) {
+    if (document.querySelector('link[href="' + href + '"]')) return;
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = href; document.head.appendChild(l);
+  }
+  addCSS("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Roboto:wght@400;500&display=swap");
+  addCSS(BASE + "site.css?v=" + bust);
 
   // scripts inserted with innerHTML don't run; re-create them so page code can use <script>
   function runScripts(root) {
@@ -17,6 +25,82 @@
       for (var i = 0; i < old.attributes.length; i++) s.setAttribute(old.attributes[i].name, old.attributes[i].value);
       s.text = old.textContent;
       old.parentNode.replaceChild(s, old);
+    });
+  }
+
+  var ICON = "https://cdn.simpleicons.org/airbnb/";
+
+  function initPage(root) {
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = "1";
+
+    // Airbnb icon inside Airbnb buttons and in the logo row
+    root.querySelectorAll(".gs-btn--airbnb").forEach(function (a) {
+      a.insertAdjacentHTML("afterbegin", '<img class="gs-airbnb-mark" src="' + ICON + 'ffffff" alt="" width="18" height="18">');
+    });
+    root.querySelectorAll("[data-airbnb-logo]").forEach(function (el) {
+      el.insertAdjacentHTML("afterbegin", '<img src="' + ICON + 'FF385C" alt="" width="30" height="30">');
+    });
+
+    // scroll animations: reveal on scroll, count numbers up, slide lines in
+    var motionOK = window.matchMedia && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (motionOK && "IntersectionObserver" in window) {
+      root.classList.add("gs-anim");
+      var ease = function (t) { return 1 - Math.pow(1 - t, 3); };
+      var countUp = function (el) {
+        var to = +el.getAttribute("data-count"), start = null, dur = to > 9 ? 1400 : 900;
+        el.textContent = 0;
+        var step = function (ts) {
+          if (!start) start = ts;
+          var p = Math.min(1, (ts - start) / dur);
+          el.textContent = Math.round(to * ease(p));
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var el = e.target;
+          el.classList.add("in");
+          var nums = el.matches("[data-count]") ? [el] : [].slice.call(el.querySelectorAll("[data-count]"));
+          var delay = (parseFloat(getComputedStyle(el).getPropertyValue("--d")) || 0) * 1000 + 200;
+          nums.forEach(function (n) { setTimeout(function () { countUp(n); }, delay); });
+          io.unobserve(el);
+        });
+      }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+      root.querySelectorAll("[data-reveal]").forEach(function (el) { io.observe(el); });
+    }
+
+    // photo viewer: any element with data-full="large image URL" opens it, with prev/next through the page
+    var tiles = [].slice.call(root.querySelectorAll("[data-full]"));
+    if (!tiles.length) return;
+    root.insertAdjacentHTML("beforeend",
+      '<dialog aria-label="Photo viewer"><div class="gs-lb"><img alt=""><p></p>' +
+      '<button class="prev" type="button" aria-label="Previous photo">&#8249;</button>' +
+      '<button class="next" type="button" aria-label="Next photo">&#8250;</button>' +
+      '<button class="x" type="button" aria-label="Close">&#10005;</button></div></dialog>');
+    var dlg = root.querySelector("dialog"), big = dlg.querySelector("img"), cap = dlg.querySelector("p"), i = 0;
+    function show(n) {
+      i = (n + tiles.length) % tiles.length;
+      var t = tiles[i], fig = t.closest("figure"), fc = fig && fig.querySelector("figcaption");
+      big.src = t.getAttribute("data-full");
+      big.alt = (t.querySelector("img") || {}).alt || "";
+      cap.textContent = fc ? fc.textContent : "";
+    }
+    tiles.forEach(function (t, n) {
+      t.addEventListener("click", function () {
+        show(n);
+        if (dlg.showModal) dlg.showModal(); else window.open(big.src, "_blank");
+      });
+    });
+    dlg.querySelector(".prev").onclick = function () { show(i - 1); };
+    dlg.querySelector(".next").onclick = function () { show(i + 1); };
+    dlg.querySelector(".x").onclick = function () { dlg.close(); };
+    dlg.addEventListener("click", function (e) { if (e.target === dlg || e.target.classList.contains("gs-lb")) dlg.close(); });
+    dlg.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") show(i - 1);
+      if (e.key === "ArrowRight") show(i + 1);
     });
   }
 
@@ -30,6 +114,7 @@
         el.innerHTML = html;
         el.setAttribute("data-gst-ready", "1");
         runScripts(el);
+        el.querySelectorAll(".gst-page").forEach(initPage);
       })
       .catch(function (e) {
         el.setAttribute("data-gst-ready", "error");
