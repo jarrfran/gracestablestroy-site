@@ -33,6 +33,7 @@
   function initPage(root) {
     if (!root || root.dataset.ready) return;
     root.dataset.ready = "1";
+    root.querySelectorAll("[data-year]").forEach(function (y) { y.textContent = new Date().getFullYear(); });
 
     // Airbnb icon inside Airbnb buttons and in the logo row
     root.querySelectorAll(".gs-btn--airbnb").forEach(function (a) {
@@ -103,6 +104,16 @@
       if (e.key === "ArrowRight") show(i + 1);
     });
   }
+
+  // "Send us a message" (/#contact) scrolls to the Squarespace form on the home page
+  function findForm() { return document.querySelector(".form-block, .sqs-block-form, form:not([role=search])"); }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href="/#contact"],a[href="#contact"]');
+    if (!a) return;
+    var f = findForm();
+    if (f && (location.pathname === "/" || a.getAttribute("href") === "#contact")) { e.preventDefault(); f.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  });
+  if (location.hash === "#contact") window.addEventListener("load", function () { setTimeout(function () { var f = findForm(); if (f) f.scrollIntoView({ block: "start" }); }, 400); });
 
   function mount(el) {
     var name = (el.getAttribute("data-gst") || "").trim().toLowerCase();

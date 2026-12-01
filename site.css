@@ -45,7 +45,7 @@ body:has(.gst-page){overflow-x:clip}
 .gst-page .gs-brands .gs-airbnb-slot{gap:8px}
 .gst-page .gs-brands .gs-airbnb-slot img{height:30px;width:30px}
 .gst-page .gs-intro__grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,88px);align-items:start}
-.gst-page .gs-lede{font-family:var(--serif);font-size:clamp(28px,3.4vw,42px);line-height:1.12;letter-spacing:-.02em;max-width:22em}
+.gst-page .gs-lede{font-family:var(--serif);font-size:clamp(32px,3.9vw,50px);line-height:1.12;letter-spacing:-.02em;max-width:22em}
 .gst-page .gs-body{font-size:16px;line-height:1.65;letter-spacing:-.01em;color:rgba(53,45,40,.86);max-width:34em}
 .gst-page .gs-intro__grid .gs-body{padding-top:.55em}
 .gst-page .gs-intro .gs-btn{margin-top:24px}
@@ -232,4 +232,28 @@ body:has(.gst-page){overflow-x:clip}
 @media (max-width:520px){
   .gst-page .gs-frame__top p:first-child{display:none}
   .gst-page .gs-frame__top{justify-content:flex-end}
+}
+
+/* home hero: taller, bigger title */
+.gst-page .gs-hero--home{height:min(88vh,860px)}
+.gst-page .gs-hero--home h1{font-size:clamp(64px,11.5vw,168px)}
+@media (max-width:767px){
+.gst-page .gs-hero--home{height:62vh;min-height:380px}
+.gst-page .gs-hero--home h1{font-size:clamp(52px,15vw,84px)}
+}
+
+/* footer */
+.gst-page .gs-foot{background:var(--ink);color:rgba(255,255,255,.72);padding:clamp(56px,7vw,88px) 0 28px;font-size:15px;letter-spacing:-.01em}
+.gst-page .gs-foot a{color:#fff;text-decoration:none;transition:color .2s}
+.gst-page .gs-foot a:hover{color:var(--taupe)}
+.gst-page .gs-foot__top{display:grid;grid-template-columns:minmax(0,5fr) repeat(3,minmax(0,2fr));gap:clamp(28px,4vw,56px);padding-bottom:clamp(40px,5vw,64px);border-bottom:1px solid rgba(255,255,255,.14)}
+.gst-page .gs-foot__brand img{width:150px;height:auto}
+.gst-page .gs-foot__brand p{margin-top:20px;max-width:22em;font:400 22px/1.2 var(--serif);color:#fff;letter-spacing:-.01em}
+.gst-page .gs-foot__col{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.gst-page .gs-foot__col h3{font:400 15px/1 var(--sans);color:rgba(255,255,255,.5);margin-bottom:6px}
+.gst-page .gs-foot__bottom{display:flex;justify-content:space-between;gap:16px;padding-top:24px;font-size:13px;color:rgba(255,255,255,.5)}
+.gst-page .gs-foot__bottom a{color:rgba(255,255,255,.5)}
+@media (max-width:860px){
+.gst-page .gs-foot__top{grid-template-columns:1fr 1fr}
+.gst-page .gs-foot__brand{grid-column:1/-1}
 }
