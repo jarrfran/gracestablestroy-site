@@ -237,11 +237,11 @@ body:has(.gst-page){overflow-x:clip}
 }
 
 /* home hero: taller, bigger title */
-.gst-page .gs-hero--home{height:100vh;height:100svh}
+.gst-page .gs-hero--home{height:calc(100vh - var(--gs-head,0px));height:calc(100svh - var(--gs-head,0px))}
 .gst-page .gs-hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .gst-page .gs-hero--home h1{font-size:clamp(64px,11.5vw,168px)}
 @media (max-width:767px){
-.gst-page .gs-hero--home{height:100vh;height:100svh;min-height:0}
+.gst-page .gs-hero--home{height:calc(100vh - var(--gs-head,0px));height:calc(100svh - var(--gs-head,0px));min-height:0}
 .gst-page .gs-hero--home h1{font-size:clamp(52px,15vw,84px)}
 }
 

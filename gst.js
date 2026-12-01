@@ -33,6 +33,14 @@
   function initPage(root) {
     if (!root || root.dataset.ready) return;
     root.dataset.ready = "1";
+    // full-height home hero sits below the Squarespace header bar
+    var setHead = function () {
+      var hd = document.querySelector("#header, header.header, header");
+      var hh = hd ? Math.round(hd.getBoundingClientRect().height) : 0;
+      if (hd && getComputedStyle(hd).position === "fixed" && hd.getBoundingClientRect().top < 0) hh = 0;
+      root.style.setProperty("--gs-head", hh + "px");
+    };
+    setHead(); window.addEventListener("resize", setHead); setTimeout(setHead, 600);
     // background video in a hero: data-video="URL of .mp4" (the hero photo stays as the poster/fallback)
     root.querySelectorAll(".gs-hero[data-video]").forEach(function (h) {
       var src = h.getAttribute("data-video"); if (!src) return;
