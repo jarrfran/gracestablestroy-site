@@ -324,3 +324,5 @@ html body .gst-page .gs-form-slot form .field-list input[type=text],html body .g
 html body .gst-page .gs-form-slot form .field-list input:focus,html body .gst-page .gs-form-slot form .field-list textarea:focus{border-color:var(--bark) !important}
 html body .gst-page .gs-form-slot .form-item.phone .field>label.caption{margin:0 !important;min-height:0 !important}
 html body .gst-page .gs-form-slot .form-item.phone .field>label.caption:not(:has(*:not(:empty))){display:none !important}
+/* space between a photo strip and a video section that follows it (home page) */
+.gst-page .gs-land:has(+ .gs-close--video){padding-bottom:clamp(56px,7vw,96px) !important}
