@@ -128,6 +128,40 @@
       requestAnimationFrame(tick);
     });
 
+    // contact page: move the Squarespace form on this page into the card, then pre-select ?reason=
+    root.querySelectorAll("[data-gst-form]").forEach(function (slot) {
+      var editing = window.self !== window.top || /sqs-edit-mode/.test(document.body.className);
+      if (editing) { slot.querySelector(".gs-form-empty").textContent = "Your Squarespace form appears here on the live site."; return; }
+      var tries = 0;
+      var find = function () {
+        var forms = [].slice.call(document.querySelectorAll(".sqs-block.form-block, .sqs-block-form, .form-block"));
+        var blk = forms.filter(function (b) { return !b.closest(".gst-page"); })[0];
+        if (!blk) { var f = [].slice.call(document.querySelectorAll("form")).filter(function (x) { return !x.closest(".gst-page") && !x.closest("header"); })[0]; if (f) blk = f.closest(".sqs-block") || f; }
+        if (!blk) { if (++tries < 40) return setTimeout(find, 200); return; }
+        var sec = blk.closest("section.page-section, section"), fe = blk.closest(".fe-block");
+        slot.innerHTML = ""; slot.appendChild(blk);
+        if (fe && !fe.querySelector(".sqs-block")) fe.style.display = "none";
+        if (sec && !sec.querySelector(".sqs-block") && !sec.contains(root)) sec.style.display = "none";
+        var reason = (location.search.match(/[?&]reason=([^&]+)/) || [])[1];
+        if (reason) {
+          reason = decodeURIComponent(reason).toLowerCase();
+          setTimeout(function () {
+            slot.querySelectorAll("select").forEach(function (sel) {
+              [].forEach.call(sel.options, function (o) {
+                if (o.text.trim().toLowerCase() === reason || o.value.toLowerCase() === reason) {
+                  var set = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
+                  set.call(sel, o.value);
+                  sel.dispatchEvent(new Event("input", { bubbles: true }));
+                  sel.dispatchEvent(new Event("change", { bubbles: true }));
+                }
+              });
+            });
+          }, 300);
+        }
+      };
+      find();
+    });
+
     // photo viewer: any element with data-full="large image URL" opens it, with prev/next through the page
     var tiles = [].slice.call(root.querySelectorAll("[data-full]"));
     if (!tiles.length) return;

@@ -20,7 +20,10 @@ Each page gets one Code Block holding one line:
 | Events | `<div data-gst="events"></div><script src="https://jarrfran.github.io/gracestablestroy-site/gst.js"></script>` |
 | Rescues | `<div data-gst="rescues"></div><script src="https://jarrfran.github.io/gracestablestroy-site/gst.js"></script>` |
 | About | `<div data-gst="about"></div><script src="https://jarrfran.github.io/gracestablestroy-site/gst.js"></script>` |
+| Contact | `<div data-gst="contact"></div><script src="https://jarrfran.github.io/gracestablestroy-site/gst.js"></script>` |
 | Footer | `<div data-gst="footer"></div><script src="https://jarrfran.github.io/gracestablestroy-site/gst.js"></script>` |
 
 To add a page, add `pages/NAME.html` and use the same line with `data-gst="NAME"`.
 Changes go live within a few minutes of pushing.
+
+Contact page: put a Squarespace Form Block in its own section below the Code Block. gst.js moves it into the styled card. Links can pre-select the reason, e.g. `/contact?reason=Events`.
