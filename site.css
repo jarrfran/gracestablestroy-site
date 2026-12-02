@@ -113,17 +113,13 @@ body:has(.gst-page){overflow-x:clip}
 
 /* land: scrolling photo strip */
 .gst-page .gs-land{background:var(--cream);padding:clamp(56px,7vw,96px) 0 0;overflow:hidden}
-.gst-page .gs-marquee{width:min(var(--wrap),calc(100% - 2*var(--gut)));margin:0 auto;overflow:hidden;border-radius:var(--r)}
-.gst-page .gs-track{display:flex;gap:10px;width:max-content}
-.gst-page .gs-track img{height:clamp(220px,26vw,340px);width:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r);flex:none}
-@media (prefers-reduced-motion:no-preference){
-  .gst-page .gs-track{animation:gsMarquee 70s linear infinite}
-  .gst-page .gs-marquee:hover .gs-track,.gst-page .gs-marquee:focus-within .gs-track{animation-play-state:paused}
-  @keyframes gsMarquee{to{transform:translateX(calc(-50% - 5px))}}
-}
+.gst-page .gs-marquee{width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab;outline-offset:-4px}
+.gst-page .gs-marquee::-webkit-scrollbar{display:none}
+.gst-page .gs-marquee.is-dragging{cursor:grabbing;user-select:none}
+.gst-page .gs-track{display:flex;gap:10px;width:max-content;padding:0 10px}
+.gst-page .gs-track img{height:clamp(220px,26vw,340px);width:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r);flex:none;-webkit-user-drag:none;user-select:none;pointer-events:none}
+.gst-page .gs-marquee--tall .gs-track img{aspect-ratio:4/5;height:clamp(260px,30vw,400px)}
 @media (prefers-reduced-motion:reduce){
-  .gst-page .gs-marquee{overflow-x:auto;scroll-snap-type:x mandatory}
-  .gst-page .gs-track img{scroll-snap-align:start}
   .gst-page .gs-track [aria-hidden]{display:none}
 }
 

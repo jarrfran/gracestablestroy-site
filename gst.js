@@ -92,6 +92,42 @@
       root.querySelectorAll("[data-reveal]").forEach(function (el) { io.observe(el); });
     }
 
+    // scrolling photo strips: drift on their own, and can be scrolled by hand (swipe, wheel, trackpad, drag)
+    root.querySelectorAll(".gs-marquee").forEach(function (m) {
+      var track = m.querySelector(".gs-track"); if (!track) return;
+      var auto = motionOK, pos = 0, last = 0, pausedUntil = 0, speed = 28; // px per second
+      var pause = function (ms) { pausedUntil = performance.now() + (ms || 2500); };
+      var half = function () { return track.scrollWidth / 2; };
+      // manual input pauses the drift briefly
+      ["wheel", "touchstart", "keydown"].forEach(function (ev) { m.addEventListener(ev, function () { pause(); }, { passive: true }); });
+      m.addEventListener("mouseenter", function () { pause(1e9); });
+      m.addEventListener("mouseleave", function () { pause(800); });
+      // drag with the mouse
+      var down = false, startX = 0, startL = 0;
+      m.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") return; down = true; startX = e.clientX; startL = m.scrollLeft; m.classList.add("is-dragging"); pause(1e9); });
+      window.addEventListener("pointermove", function (e) { if (down) m.scrollLeft = startL - (e.clientX - startX); });
+      window.addEventListener("pointerup", function () { if (!down) return; down = false; m.classList.remove("is-dragging"); pause(m.matches(":hover") ? 1e9 : 1500); });
+      // keep looping seamlessly in both directions (the photos are listed twice)
+      m.addEventListener("scroll", function () {
+        if (!auto) return;
+        var h = half(); if (!h) return;
+        if (m.scrollLeft >= h) { m.scrollLeft -= h; pos = m.scrollLeft; }
+        else if (m.scrollLeft <= 0 && performance.now() < pausedUntil) { m.scrollLeft += h; pos = m.scrollLeft; }
+        else if (Math.abs(m.scrollLeft - pos) > 2) pos = m.scrollLeft; // moved by hand
+      }, { passive: true });
+      if (!auto) return;
+      var tick = function (t) {
+        var dt = last ? Math.min(64, t - last) : 0; last = t;
+        if (t > pausedUntil && !down) {
+          pos += speed * dt / 1000;
+          var h = half(); if (h && pos >= h) pos -= h;
+          m.scrollLeft = pos;
+        }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+
     // photo viewer: any element with data-full="large image URL" opens it, with prev/next through the page
     var tiles = [].slice.call(root.querySelectorAll("[data-full]"));
     if (!tiles.length) return;
