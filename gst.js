@@ -154,10 +154,13 @@
         if (reason) {
           reason = decodeURIComponent(reason).toLowerCase();
           setTimeout(function () {
-            slot.querySelectorAll(".option label").forEach(function (lab) {
-              var box = lab.querySelector("input");
-              if (box && !box.checked && lab.textContent.trim().toLowerCase() === reason) box.click();
-            });
+            var pick = function () {
+              slot.querySelectorAll(".option label").forEach(function (lab) {
+                var box = lab.querySelector("input");
+                if (box && !box.checked && lab.textContent.trim().toLowerCase() === reason) lab.click();
+              });
+            };
+            pick(); setTimeout(pick, 700); setTimeout(pick, 1600);
             slot.querySelectorAll("select").forEach(function (sel) {
               [].forEach.call(sel.options, function (o) {
                 if (o.text.trim().toLowerCase() === reason || o.value.toLowerCase() === reason) {
@@ -168,7 +171,7 @@
                 }
               });
             });
-          }, 300);
+          }, 500);
         }
       };
       find();
