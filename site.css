@@ -322,3 +322,5 @@ body:has(.gst-page){overflow-x:clip}
 /* win over Squarespace's own form colours */
 html body .gst-page .gs-form-slot form .field-list input[type=text],html body .gst-page .gs-form-slot form .field-list input[type=email],html body .gst-page .gs-form-slot form .field-list input[type=tel],html body .gst-page .gs-form-slot form .field-list input:not([type]),html body .gst-page .gs-form-slot form .field-list textarea,html body .gst-page .gs-form-slot form .field-list select{background-color:#fff !important;border:1px solid rgba(53,45,40,.24) !important;color:var(--ink) !important}
 html body .gst-page .gs-form-slot form .field-list input:focus,html body .gst-page .gs-form-slot form .field-list textarea:focus{border-color:var(--bark) !important}
+html body .gst-page .gs-form-slot .form-item.phone .field>label.caption{margin:0 !important;min-height:0 !important}
+html body .gst-page .gs-form-slot .form-item.phone .field>label.caption:not(:has(*:not(:empty))){display:none !important}
