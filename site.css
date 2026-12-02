@@ -278,30 +278,44 @@ body:has(.gst-page){overflow-x:clip}
 .gst-page .gs-contact__list b{font:400 22px/1 var(--serif);color:var(--bark)}
 .gst-page .gs-contact__social{display:flex;gap:16px}
 .gst-page .gs-contact__note{margin-top:28px;font-size:13.5px;line-height:1.55;color:rgba(53,45,40,.65);max-width:30em}
-.gst-page .gs-form-card{background:#fff;border-radius:var(--r);padding:clamp(24px,4vw,48px);box-shadow:0 1px 0 var(--line)}
+.gst-page .gs-form-card{background:none;padding:0}
+.gst-page .gs-form-card__title{font:400 clamp(30px,3.2vw,40px)/1 var(--serif);letter-spacing:-.02em;color:var(--bark);margin:0 0 28px;padding-bottom:20px;border-bottom:1px solid var(--bark)}
 .gst-page .gs-form-empty{font-size:15px;line-height:1.6;color:rgba(53,45,40,.7)}
 .gst-page .gs-form-empty a{color:var(--bark)}
 @media (max-width:860px){.gst-page .gs-contact__grid{grid-template-columns:1fr}}
 
-/* Squarespace form, restyled inside the card */
-.gst-page .gs-form-slot .sqs-block,.gst-page .gs-form-slot .sqs-block-content,.gst-page .gs-form-slot .form-wrapper,.gst-page .gs-form-slot .form-inner-wrapper{padding:0 !important;margin:0 !important;background:none !important;max-width:none !important}
+/* Squarespace form (new React form), restyled */
+.gst-page .gs-form-slot .sqs-block,.gst-page .gs-form-slot .sqs-block-content,.gst-page .gs-form-slot .sqs-site-style-form,.gst-page .gs-form-slot .form-wrapper,.gst-page .gs-form-slot form{padding:0 !important;margin:0 !important;background:none !important;max-width:none !important;border:0 !important;box-shadow:none !important}
 .gst-page .gs-form-slot,.gst-page .gs-form-slot *{font-family:var(--sans) !important;letter-spacing:-.01em}
-.gst-page .gs-form-slot .form-title,.gst-page .gs-form-slot h1,.gst-page .gs-form-slot h2,.gst-page .gs-form-slot h3{font-family:var(--serif) !important;font-weight:400 !important;font-size:34px !important;line-height:1 !important;color:var(--bark) !important;margin:0 0 24px !important}
-.gst-page .gs-form-slot .form-item,.gst-page .gs-form-slot fieldset{margin:0 0 22px !important;padding:0 !important;border:0 !important;min-width:0}
-.gst-page .gs-form-slot .field-list{display:block !important}
-.gst-page .gs-form-slot fieldset .field,.gst-page .gs-form-slot .form-item.fields>div:not(.title):not(.description){margin:0 !important}
-.gst-page .gs-form-slot fieldset{display:grid !important;grid-template-columns:1fr 1fr;gap:12px 14px}
-.gst-page .gs-form-slot fieldset legend,.gst-page .gs-form-slot fieldset>.title,.gst-page .gs-form-slot fieldset .description{grid-column:1/-1}
-.gst-page .gs-form-slot legend,.gst-page .gs-form-slot .title,.gst-page .gs-form-slot label{display:block;font-size:14px !important;font-weight:500 !important;color:var(--bark) !important;margin:0 0 8px !important;padding:0 !important;text-transform:none !important}
-.gst-page .gs-form-slot .required,.gst-page .gs-form-slot .caption,.gst-page .gs-form-slot .description{font-size:13px !important;font-weight:400 !important;color:rgba(53,45,40,.6) !important;line-height:1.45 !important}
-.gst-page .gs-form-slot .description{margin:-4px 0 10px !important}
-.gst-page .gs-form-slot input:not([type=submit]):not([type=checkbox]):not([type=radio]),.gst-page .gs-form-slot select,.gst-page .gs-form-slot textarea{width:100% !important;box-sizing:border-box !important;background:#FFFCF7 !important;border:1px solid rgba(53,45,40,.22) !important;border-radius:10px !important;padding:14px 16px !important;font-size:16px !important;line-height:1.4 !important;color:var(--ink) !important;box-shadow:none !important;outline:none !important;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none;margin:0 !important}
-.gst-page .gs-form-slot select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%23352D28' stroke-width='1.5'/%3E%3C/svg%3E") !important;background-repeat:no-repeat !important;background-position:right 16px center !important;padding-right:40px !important}
-.gst-page .gs-form-slot textarea{min-height:150px !important;resize:vertical}
-.gst-page .gs-form-slot input:focus,.gst-page .gs-form-slot select:focus,.gst-page .gs-form-slot textarea:focus{border-color:var(--bark) !important;box-shadow:0 0 0 3px rgba(156,139,126,.25) !important}
-.gst-page .gs-form-slot .field-error,.gst-page .gs-form-slot [class*=error]{color:#a23b2a !important;font-size:13px !important;background:none !important;padding:4px 0 0 !important}
-.gst-page .gs-form-slot .form-button-wrapper,.gst-page .gs-form-slot .form-submit-button-wrapper{margin:8px 0 0 !important;padding:0 !important;text-align:left !important}
-.gst-page .gs-form-slot [type=submit],.gst-page .gs-form-slot button{background:var(--taupe) !important;color:#fff !important;border:1px solid var(--taupe) !important;border-radius:var(--r) !important;padding:15px 30px !important;font:500 15px/1 var(--sans) !important;letter-spacing:-.02em !important;text-transform:none !important;cursor:pointer;width:auto !important;min-width:0 !important;height:auto !important;transition:background-color .2s,border-color .2s}
-.gst-page .gs-form-slot [type=submit]:hover,.gst-page .gs-form-slot button:hover{background:var(--bark) !important;border-color:var(--bark) !important}
-.gst-page .gs-form-slot .form-submission-text,.gst-page .gs-form-slot [class*=submission]{font:400 26px/1.2 var(--serif) !important;color:var(--bark) !important}
-@media (max-width:520px){.gst-page .gs-form-slot fieldset{grid-template-columns:1fr}}
+.gst-page .gs-form-slot .field-list{display:grid !important;grid-template-columns:1fr 1fr;gap:22px 16px !important;margin:0 !important}
+.gst-page .gs-form-slot .form-item{grid-column:1/-1;margin:0 !important;padding:0 !important;border:0 !important;min-width:0;width:auto !important}
+/* name: first + last side by side, no repeated "Name" heading */
+.gst-page .gs-form-slot .form-item.name{display:grid !important;grid-template-columns:1fr 1fr;gap:0 16px}
+.gst-page .gs-form-slot .form-item.name>legend{display:none !important}
+.gst-page .gs-form-slot .field,.gst-page .gs-form-slot .form-item>div:not(.option){display:block !important;width:100% !important;max-width:none !important;margin:0 !important;padding:0 !important;flex:none !important}
+.gst-page .gs-form-slot fieldset{border:0 !important;padding:0 !important;margin:0 !important}
+.gst-page .gs-form-slot legend{padding:0 !important;margin:0 0 8px !important;width:100%}
+.gst-page .gs-form-slot .title,.gst-page .gs-form-slot .caption,.gst-page .gs-form-slot label.title{display:block !important;font-size:14px !important;font-weight:500 !important;line-height:1.3 !important;color:var(--bark) !important;margin:0 0 8px !important;padding:0 !important;text-transform:none !important}
+.gst-page .gs-form-slot .title *,.gst-page .gs-form-slot .caption *{font-size:inherit !important;color:inherit !important}
+.gst-page .gs-form-slot .description,.gst-page .gs-form-slot .required{font-size:13px !important;font-weight:400 !important;color:rgba(53,45,40,.5) !important;margin-left:4px !important}
+.gst-page .gs-form-slot input[type=text],.gst-page .gs-form-slot input[type=email],.gst-page .gs-form-slot input[type=tel],.gst-page .gs-form-slot input:not([type]),.gst-page .gs-form-slot select,.gst-page .gs-form-slot textarea{display:block !important;width:100% !important;max-width:none !important;box-sizing:border-box !important;background:#fff !important;border:1px solid rgba(53,45,40,.2) !important;border-radius:10px !important;padding:14px 16px !important;font-size:16px !important;line-height:1.4 !important;color:var(--ink) !important;box-shadow:none !important;outline:none !important;margin:0 !important;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none;height:auto !important}
+.gst-page .gs-form-slot textarea{min-height:160px !important;resize:vertical}
+.gst-page .gs-form-slot input:focus,.gst-page .gs-form-slot textarea:focus,.gst-page .gs-form-slot select:focus{border-color:var(--bark) !important;box-shadow:0 0 0 3px rgba(156,139,126,.25) !important}
+.gst-page .gs-form-slot .form-input-effects{display:none !important}
+/* reason for contact: checkboxes as pills */
+.gst-page .gs-form-slot .form-item.checkbox,.gst-page .gs-form-slot .form-item.radio{display:flex !important;flex-wrap:wrap;gap:10px}
+.gst-page .gs-form-slot .form-item.checkbox>legend,.gst-page .gs-form-slot .form-item.radio>legend{flex:0 0 100%;margin-bottom:2px !important}
+.gst-page .gs-form-slot .option{margin:0 !important;padding:0 !important;width:auto !important}
+.gst-page .gs-form-slot .option label{position:relative;display:inline-flex !important;align-items:center;margin:0 !important;padding:11px 18px !important;border:1px solid rgba(53,45,40,.25) !important;border-radius:999px !important;background:#fff !important;font-size:15px !important;color:var(--bark) !important;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s;user-select:none}
+.gst-page .gs-form-slot .option label:hover{border-color:var(--bark) !important}
+.gst-page .gs-form-slot .option input{position:absolute !important;opacity:0 !important;width:1px !important;height:1px !important;margin:0 !important;pointer-events:none}
+.gst-page .gs-form-slot .option label:has(input:checked){background:var(--bark) !important;border-color:var(--bark) !important;color:#fff !important}
+.gst-page .gs-form-slot .option label:has(input:focus-visible){outline:2px solid var(--taupe);outline-offset:2px}
+/* hidden anti-spam field stays hidden */
+.gst-page .gs-form-slot .field-list>div:not(.form-item){position:absolute !important;left:-9999px !important;width:1px !important;height:1px !important;overflow:hidden !important}
+.gst-page .gs-form-slot [class*=error]{color:#a23b2a !important;font-size:13px !important;background:none !important;padding:6px 0 0 !important;border:0 !important}
+.gst-page .gs-form-slot .form-button-wrapper{margin:28px 0 0 !important;padding:0 !important;display:block !important;text-align:left !important}
+.gst-page .gs-form-slot [type=submit],.gst-page .gs-form-slot .form-button-wrapper button{display:inline-flex !important;width:auto !important;min-width:0 !important;height:auto !important;background:var(--taupe) !important;color:#fff !important;border:1px solid var(--taupe) !important;border-radius:var(--r) !important;padding:16px 34px !important;font:500 15px/1 var(--sans) !important;letter-spacing:-.02em !important;text-transform:none !important;cursor:pointer;transition:background-color .2s,border-color .2s}
+.gst-page .gs-form-slot [type=submit]:hover,.gst-page .gs-form-slot .form-button-wrapper button:hover{background:var(--bark) !important;border-color:var(--bark) !important}
+.gst-page .gs-form-slot .sqs-form-block-submission-html,.gst-page .gs-form-slot .form-submission-text{font:400 28px/1.2 var(--serif) !important;color:var(--bark) !important}
+@media (max-width:520px){.gst-page .gs-form-slot .form-item.name{grid-template-columns:1fr;gap:16px}}

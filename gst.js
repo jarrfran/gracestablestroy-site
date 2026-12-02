@@ -142,10 +142,22 @@
         slot.innerHTML = ""; slot.appendChild(blk);
         if (fe && !fe.querySelector(".sqs-block")) fe.style.display = "none";
         if (sec && !sec.querySelector(".sqs-block") && !sec.contains(root)) sec.style.display = "none";
+        // if the form sat in the same section as this page, drop the grid space it left behind
+        var myFe = root.closest(".fe-block"), grid = myFe && myFe.parentElement;
+        if (grid && fe && fe.parentElement === grid) {
+          grid.style.gridTemplateRows = "auto"; grid.style.gridAutoRows = "auto"; grid.style.rowGap = "0";
+          myFe.style.gridRow = "1 / 2";
+          [].forEach.call(grid.children, function (c) { if (c !== myFe && !c.querySelector(".sqs-block")) c.style.display = "none"; });
+          var sc = root.closest("section"); if (sc) { var cw = sc.querySelector(".content-wrapper"); if (cw) { cw.style.paddingTop = "0"; cw.style.paddingBottom = "0"; } sc.style.minHeight = "0"; }
+        }
         var reason = (location.search.match(/[?&]reason=([^&]+)/) || [])[1];
         if (reason) {
           reason = decodeURIComponent(reason).toLowerCase();
           setTimeout(function () {
+            slot.querySelectorAll(".option label").forEach(function (lab) {
+              var box = lab.querySelector("input");
+              if (box && !box.checked && lab.textContent.trim().toLowerCase() === reason) box.click();
+            });
             slot.querySelectorAll("select").forEach(function (sel) {
               [].forEach.call(sel.options, function (o) {
                 if (o.text.trim().toLowerCase() === reason || o.value.toLowerCase() === reason) {
