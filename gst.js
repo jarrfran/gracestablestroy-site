@@ -150,6 +150,14 @@
           [].forEach.call(grid.children, function (c) { if (c !== myFe && !c.querySelector(".sqs-block")) c.style.display = "none"; });
           var sc = root.closest("section"); if (sc) { var cw = sc.querySelector(".content-wrapper"); if (cw) { cw.style.paddingTop = "0"; cw.style.paddingBottom = "0"; } sc.style.minHeight = "0"; }
         }
+        // Squarespace forces its own field background; set ours on the fields themselves
+        var paint = function () {
+          slot.querySelectorAll(".field-list input[type=text],.field-list input[type=email],.field-list input[type=tel],.field-list input:not([type]),.field-list textarea,.field-list select").forEach(function (el) {
+            if (el.closest(".field-list > div:not(.form-item)")) return;
+            el.style.setProperty("background-color", "#fff", "important");
+          });
+        };
+        paint(); setTimeout(paint, 800);
         var reason = (location.search.match(/[?&]reason=([^&]+)/) || [])[1];
         if (reason) {
           reason = decodeURIComponent(reason).toLowerCase();
