@@ -193,22 +193,34 @@
       '<button class="prev" type="button" aria-label="Previous photo">&#8249;</button>' +
       '<button class="next" type="button" aria-label="Next photo">&#8250;</button>' +
       '<button class="x" type="button" aria-label="Close">&#10005;</button></div></dialog>');
-    var dlg = root.querySelector("dialog"), big = dlg.querySelector("img"), cap = dlg.querySelector("p"), i = 0;
+    var dlg = root.querySelector("dialog"), big = dlg.querySelector("img"), cap = dlg.querySelector("p"), i = 0, set = tiles;
+    var strip = document.createElement("div"); strip.className = "gs-lb__thumbs"; dlg.querySelector(".gs-lb").appendChild(strip);
+    // photos with data-group (one rescue's photos) page only through that group, with thumbnails; others page through the whole page
     function show(n, dir) {
-      i = (n + tiles.length) % tiles.length;
+      i = (n + set.length) % set.length;
       // skip photos hidden by a filter (e.g. the rescues name search)
-      for (var k = 0; k < tiles.length && tiles[i].closest("li[hidden]"); k++) i = (i + (dir || 1) + tiles.length) % tiles.length;
-      var t = tiles[i], fig = t.closest("figure"), fc = fig && fig.querySelector("figcaption");
+      for (var k = 0; k < set.length && set[i].closest("li[hidden]"); k++) i = (i + (dir || 1) + set.length) % set.length;
+      var t = set[i], fig = t.closest("figure"), fc = fig && fig.querySelector("figcaption");
       big.src = t.getAttribute("data-full");
-      big.alt = (t.querySelector("img") || {}).alt || "";
-      cap.textContent = fc ? fc.textContent : "";
+      big.alt = (t.querySelector("img") || {}).alt || t.getAttribute("aria-label") || "";
+      var name = fc ? fc.textContent : "";
+      cap.textContent = set.length > 1 && set !== tiles ? name + "  \u00b7  " + (i + 1) + " of " + set.length : name;
+      [].forEach.call(strip.children, function (b, j) { b.setAttribute("aria-current", j === i ? "true" : "false"); });
+      dlg.classList.toggle("gs-lb--single", set.length < 2);
     }
-    tiles.forEach(function (t, n) {
-      t.addEventListener("click", function () {
-        show(n);
-        if (dlg.showModal) dlg.showModal(); else window.open(big.src, "_blank");
+    function open(t) {
+      var g = t.getAttribute("data-group");
+      set = g ? tiles.filter(function (x) { return x.getAttribute("data-group") === g; }) : tiles;
+      strip.innerHTML = "";
+      if (g && set.length > 1) set.forEach(function (x, j) {
+        var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Photo " + (j + 1) + " of " + set.length);
+        b.innerHTML = '<img alt="" src="' + (x.getAttribute("data-thumb") || x.getAttribute("data-full")) + '">';
+        b.onclick = function () { show(j); }; strip.appendChild(b);
       });
-    });
+      show(set.indexOf(t));
+      if (dlg.showModal) dlg.showModal(); else window.open(big.src, "_blank");
+    }
+    tiles.forEach(function (t) { t.addEventListener("click", function () { open(t); }); });
     dlg.querySelector(".prev").onclick = function () { show(i - 1, -1); };
     dlg.querySelector(".next").onclick = function () { show(i + 1); };
     dlg.querySelector(".x").onclick = function () { dlg.close(); };

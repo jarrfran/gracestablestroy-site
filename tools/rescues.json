@@ -1,40 +1,302 @@
 {
-  "_note": "Wall of Rescues on pages/rescues.html. One entry per animal: name, then its photos (first one is the cover). Photos are numbers (images/rescues/wall/NN-600/2000.webp) or names of existing images/rescues files. pos = focus point for cropping. Run: python3 tools/build-wall.py",
-  "dogs": [
-    {"name": "", "photos": [{"n": 1, "pos": "50% 68%", "alt": "A tan rescue dog sitting on the carpet in a rescue room"}]},
-    {"name": "", "photos": [{"n": 2, "pos": "50% 55%", "alt": "A rescue mom nursing her litter of puppies"}]},
-    {"name": "", "photos": [{"n": 3, "pos": "50% 40%", "alt": "A gray rescue dog sitting on a red blanket"}]},
-    {"name": "", "photos": [{"n": 4, "pos": "55% 62%", "alt": "A rescue dog resting on a red blanket with a pink toy"}]},
-    {"name": "", "photos": [{"n": 5, "pos": "50% 30%", "alt": "A brown rescue dog with a red collar looking up"}]},
-    {"name": "", "photos": [{"n": 6, "pos": "50% 35%", "alt": "A brown rescue dog sitting in the barn aisle"}]},
-    {"name": "", "photos": [{"n": 7, "pos": "62% 40%", "alt": "A merle rescue dog in the grass with tennis balls"}]},
-    {"name": "", "photos": [{"n": 8, "pos": "50% 30%", "alt": "A rescue dog with tall ears looking up in the snow"}]},
-    {"name": "", "photos": [{"n": 9, "pos": "66% 50%", "alt": "A rescue dog in a pink sweater riding in the car"}]},
-    {"name": "", "photos": [{"n": 10, "pos": "55% 45%", "alt": "A black rescue dog grinning while getting pets"}]},
-    {"name": "", "photos": [{"n": 11, "pos": "38% 52%", "alt": "A rescue dog in a purple fleece riding in the car"}]},
-    {"name": "", "photos": [{"n": 12, "pos": "50% 42%", "alt": "A black rescue dog in a birthday girl bandana"}]},
-    {"name": "", "photos": [{"n": 13, "pos": "55% 52%", "alt": "A black rescue dog in a birthday hat"}]},
-    {"name": "", "photos": [{"n": 14, "pos": "50% 32%", "alt": "A tan rescue dog walking toward the camera on a leash"}]},
-    {"name": "", "photos": [{"n": 15, "pos": "50% 38%", "alt": "A black rescue puppy with a purple collar looking up"}]},
-    {"name": "", "photos": [{"n": 16, "pos": "50% 45%", "alt": "A tan rescue dog smiling with its tongue out"}]},
-    {"name": "", "photos": [{"n": 17, "pos": "50% 70%", "alt": "A rescue dog sitting in a field at sunset"}]},
-    {"name": "", "photos": [{"n": 18, "pos": "50% 62%", "alt": "A small fawn rescue dog riding in the car"}]},
-    {"name": "", "photos": [{"n": 19, "pos": "50% 55%", "alt": "Two black rescue puppies on a dog bed"}]},
-    {"name": "", "photos": [{"n": 20, "pos": "50% 42%", "alt": "A gray rescue puppy being held"}]},
-    {"name": "", "photos": [{"n": 21, "pos": "50% 38%", "alt": "A brown rescue dog sitting in a rescue room"}]},
-    {"name": "", "photos": [{"n": 22, "pos": "50% 38%", "alt": "A red and white rescue dog smiling in the front seat"}]},
-    {"name": "", "photos": [{"n": 23, "pos": "50% 50%", "alt": "A black rescue puppy with an orange collar"}]},
-    {"name": "", "photos": [{"n": 24, "pos": "50% 52%", "alt": "A brown rescue dog in a harness by the Grace Stables sign"}]},
-    {"name": "", "photos": [{"n": 25, "pos": "50% 35%", "alt": "A gray rescue dog resting its head on a lap"}]},
-    {"name": "", "photos": [{"n": 26, "pos": "50% 45%", "alt": "A brindle rescue dog wearing reindeer antlers and a scarf"}]},
-    {"name": "", "photos": [{"n": 27, "pos": "50% 45%", "alt": "A black rescue cat sitting on the desk"}]},
-    {"name": "", "photos": [{"n": 28, "pos": "40% 40%", "alt": "A tan rescue dog in a plaid collar"}]},
-    {"name": "", "photos": [{"n": 29, "pos": "55% 65%", "alt": "Two black rescue puppies napping in the back seat"}]},
-    {"name": "", "photos": [{"src": "dog-grin", "pos": "55% 45%", "alt": "A tan rescue dog grinning, looking up and to the right"}]},
-    {"name": "", "photos": [{"src": "dog-puppy", "pos": "50% 28%", "alt": "A rescue puppy sitting in autumn leaves"}]},
-    {"name": "", "photos": [{"src": "dog-snow", "pos": "38% 42%", "alt": "A rescue dog licking its nose in the snow"}]},
-    {"name": "", "photos": [{"src": "dog-gray", "pos": "55% 40%", "alt": "A gray rescue dog looking up with its tongue out"}]},
-    {"name": "", "photos": [{"src": "dog-smile", "pos": "30% 32%", "alt": "A rescue dog smiling on a blue leash"}]},
-    {"name": "", "photos": [{"src": "dog-sweater", "pos": "45% 74%", "alt": "A small rescue dog in a striped sweater in the snow"}]}
-  ]
+ "_note": "Wall of Rescues on pages/rescues.html. One entry per animal: name, then its photos (first one is the cover). Photos are numbers (images/rescues/wall/NN-600/2000.webp) or names of existing images/rescues files. pos = focus point for cropping. Run: python3 tools/build-wall.py Entries under 'unnamed' are not shown until they get a name and move into 'dogs'.",
+ "dogs": [
+  {
+   "name": "Teddy",
+   "photos": [
+    {
+     "n": 1,
+     "pos": "50% 68%",
+     "alt": "Teddy: a tan rescue dog sitting on the carpet in a rescue room"
+    },
+    {
+     "n": 14,
+     "pos": "50% 32%",
+     "alt": "Teddy: a tan rescue dog walking toward the camera on a leash"
+    },
+    {
+     "n": 16,
+     "pos": "50% 45%",
+     "alt": "Teddy: a tan rescue dog smiling with its tongue out"
+    },
+    {
+     "n": 28,
+     "pos": "40% 40%",
+     "alt": "Teddy: a tan rescue dog in a plaid collar"
+    }
+   ]
+  },
+  {
+   "name": "Hope",
+   "photos": [
+    {
+     "n": 2,
+     "pos": "50% 55%",
+     "alt": "Hope, a rescue mom nursing her litter of puppies"
+    },
+    {
+     "n": 17,
+     "pos": "50% 70%",
+     "alt": "Hope: a rescue dog sitting in a field at sunset"
+    }
+   ]
+  },
+  {
+   "name": "Lily",
+   "photos": [
+    {
+     "n": 3,
+     "pos": "50% 40%",
+     "alt": "Lily: a gray rescue dog sitting on a red blanket"
+    },
+    {
+     "n": 4,
+     "pos": "55% 62%",
+     "alt": "Lily: a rescue dog resting on a red blanket with a pink toy"
+    }
+   ]
+  },
+  {
+   "name": "Boone",
+   "photos": [
+    {
+     "n": 5,
+     "pos": "50% 30%",
+     "alt": "Boone: a brown rescue dog with a red collar looking up"
+    },
+    {
+     "n": 6,
+     "pos": "50% 35%",
+     "alt": "Boone: a brown rescue dog sitting in the barn aisle"
+    },
+    {
+     "n": 24,
+     "pos": "50% 52%",
+     "alt": "Boone: a brown rescue dog in a harness by the Grace Stables sign"
+    }
+   ]
+  },
+  {
+   "name": "Swan",
+   "photos": [
+    {
+     "n": 7,
+     "pos": "62% 40%",
+     "alt": "Swan: a merle rescue dog in the grass with tennis balls"
+    }
+   ]
+  },
+  {
+   "name": "Sweet Pea",
+   "photos": [
+    {
+     "n": 8,
+     "pos": "50% 30%",
+     "alt": "Sweet Pea: a rescue dog with tall ears looking up in the snow"
+    },
+    {
+     "n": 18,
+     "pos": "50% 62%",
+     "alt": "Sweet Pea: a small fawn rescue dog riding in the car"
+    }
+   ]
+  },
+  {
+   "name": "Delores",
+   "photos": [
+    {
+     "n": 9,
+     "pos": "66% 50%",
+     "alt": "Delores: a rescue dog in a pink sweater riding in the car"
+    }
+   ]
+  },
+  {
+   "name": "Libby",
+   "photos": [
+    {
+     "n": 10,
+     "pos": "55% 45%",
+     "alt": "Libby: a black rescue dog grinning while getting pets"
+    },
+    {
+     "n": 12,
+     "pos": "50% 42%",
+     "alt": "Libby: a black rescue dog in a birthday girl bandana"
+    },
+    {
+     "n": 13,
+     "pos": "55% 52%",
+     "alt": "Libby: a black rescue dog in a birthday hat"
+    }
+   ]
+  },
+  {
+   "name": "Bjorn",
+   "photos": [
+    {
+     "n": 11,
+     "pos": "38% 52%",
+     "alt": "Bjorn: a rescue dog in a purple fleece riding in the car"
+    }
+   ]
+  },
+  {
+   "name": "Olive",
+   "photos": [
+    {
+     "n": 15,
+     "pos": "50% 38%",
+     "alt": "Olive: a black rescue puppy with a purple collar looking up"
+    },
+    {
+     "n": 20,
+     "pos": "50% 42%",
+     "alt": "Olive: a gray rescue puppy being held"
+    },
+    {
+     "n": 19,
+     "pos": "50% 55%",
+     "alt": "Odin and Olive on a dog bed"
+    },
+    {
+     "n": 29,
+     "pos": "55% 65%",
+     "alt": "Odin and Olive napping in the back seat"
+    }
+   ]
+  },
+  {
+   "name": "Odin",
+   "photos": [
+    {
+     "n": 23,
+     "pos": "50% 50%",
+     "alt": "Odin: a black rescue puppy with an orange collar"
+    },
+    {
+     "n": 19,
+     "pos": "50% 55%",
+     "alt": "Odin and Olive on a dog bed"
+    },
+    {
+     "n": 29,
+     "pos": "55% 65%",
+     "alt": "Odin and Olive napping in the back seat"
+    }
+   ]
+  },
+  {
+   "name": "Brutus",
+   "photos": [
+    {
+     "n": 21,
+     "pos": "50% 38%",
+     "alt": "Brutus: a brown rescue dog sitting in a rescue room"
+    }
+   ]
+  },
+  {
+   "name": "Danish",
+   "photos": [
+    {
+     "n": 22,
+     "pos": "50% 38%",
+     "alt": "Danish: a red and white rescue dog smiling in the front seat"
+    }
+   ]
+  },
+  {
+   "name": "Betti",
+   "photos": [
+    {
+     "n": 25,
+     "pos": "50% 35%",
+     "alt": "Betti: a gray rescue dog resting its head on a lap"
+    }
+   ]
+  },
+  {
+   "name": "Chief",
+   "photos": [
+    {
+     "n": 26,
+     "pos": "50% 45%",
+     "alt": "Chief: a brindle rescue dog wearing reindeer antlers and a scarf"
+    }
+   ]
+  },
+  {
+   "name": "Henry",
+   "photos": [
+    {
+     "n": 27,
+     "pos": "50% 45%",
+     "alt": "Henry: a black rescue cat sitting on the desk"
+    }
+   ]
+  }
+ ],
+ "unnamed": [
+  {
+   "name": "",
+   "photos": [
+    {
+     "src": "dog-grin",
+     "pos": "55% 45%",
+     "alt": "A tan rescue dog grinning, looking up and to the right"
+    }
+   ]
+  },
+  {
+   "name": "",
+   "photos": [
+    {
+     "src": "dog-puppy",
+     "pos": "50% 28%",
+     "alt": "A rescue puppy sitting in autumn leaves"
+    }
+   ]
+  },
+  {
+   "name": "",
+   "photos": [
+    {
+     "src": "dog-snow",
+     "pos": "38% 42%",
+     "alt": "A rescue dog licking its nose in the snow"
+    }
+   ]
+  },
+  {
+   "name": "",
+   "photos": [
+    {
+     "src": "dog-gray",
+     "pos": "55% 40%",
+     "alt": "A gray rescue dog looking up with its tongue out"
+    }
+   ]
+  },
+  {
+   "name": "",
+   "photos": [
+    {
+     "src": "dog-smile",
+     "pos": "30% 32%",
+     "alt": "A rescue dog smiling on a blue leash"
+    }
+   ]
+  },
+  {
+   "name": "",
+   "photos": [
+    {
+     "src": "dog-sweater",
+     "pos": "45% 74%",
+     "alt": "A small rescue dog in a striped sweater in the snow"
+    }
+   ]
+  }
+ ]
 }

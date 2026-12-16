@@ -20,14 +20,16 @@ for d in dogs:
     name = d["name"].strip()
     cover, *rest = d["photos"]
     small, big = urls(cover)
-    label = f"View photos of {name}" if name else "View larger"
+    n = len(d["photos"])
+    grp = e(name.lower().replace(" ", "-"))
+    label = f"View {n} photos of {name}" if n > 1 else f"View larger photo of {name}"
     more = ""
     if rest:
         more = f'<span class="gs-pup__more">{len(d["photos"])} photos</span>'
-        more += "".join(f'<button type="button" hidden data-full="{e(urls(p)[1])}" aria-label="{e(p["alt"])}"><img alt="{e(p["alt"])}" hidden></button>' for p in rest)
+        more += "".join(f'<button type="button" hidden data-group="{grp}" data-thumb="{e(urls(p)[0])}" data-full="{e(urls(p)[1])}" aria-label="{e(p["alt"])}"><img alt="{e(p["alt"])}" hidden></button>' for p in rest)
     cards.append(
         f'<li data-name="{e(name.lower())}"><figure class="gs-pup">'
-        f'<button type="button" class="gs-pup__photo" data-full="{e(big)}" aria-label="{e(label)}">'
+        f'<button type="button" class="gs-pup__photo" data-group="{grp}" data-thumb="{e(small)}" data-full="{e(big)}" aria-label="{e(label)}">'
         f'<img loading="lazy" src="{e(small)}" alt="{e(cover["alt"])}" style="object-position:{cover["pos"]}"></button>'
         f'<figcaption>{e(name)}</figcaption>{more}</figure></li>')
 
@@ -42,7 +44,7 @@ wall = f'''<!-- WALL:START (built by tools/build-wall.py from tools/rescues.json
     <div class="gs-wrap">
       <div class="gs-head" data-reveal>
         <h2>Wall of Rescues</h2>
-        <p>Every one of these faces stayed with us on the way to a forever home. Tap a photo to see it larger.</p>
+        <p>Every one of these faces stayed with us on the way to a forever home. Tap a dog to see all of their photos.</p>
       </div>
       {search}
       <ul class="gs-wall__grid" data-wall-grid>
