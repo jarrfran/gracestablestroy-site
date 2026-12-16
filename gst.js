@@ -194,8 +194,10 @@
       '<button class="next" type="button" aria-label="Next photo">&#8250;</button>' +
       '<button class="x" type="button" aria-label="Close">&#10005;</button></div></dialog>');
     var dlg = root.querySelector("dialog"), big = dlg.querySelector("img"), cap = dlg.querySelector("p"), i = 0;
-    function show(n) {
+    function show(n, dir) {
       i = (n + tiles.length) % tiles.length;
+      // skip photos hidden by a filter (e.g. the rescues name search)
+      for (var k = 0; k < tiles.length && tiles[i].closest("li[hidden]"); k++) i = (i + (dir || 1) + tiles.length) % tiles.length;
       var t = tiles[i], fig = t.closest("figure"), fc = fig && fig.querySelector("figcaption");
       big.src = t.getAttribute("data-full");
       big.alt = (t.querySelector("img") || {}).alt || "";
@@ -207,12 +209,12 @@
         if (dlg.showModal) dlg.showModal(); else window.open(big.src, "_blank");
       });
     });
-    dlg.querySelector(".prev").onclick = function () { show(i - 1); };
+    dlg.querySelector(".prev").onclick = function () { show(i - 1, -1); };
     dlg.querySelector(".next").onclick = function () { show(i + 1); };
     dlg.querySelector(".x").onclick = function () { dlg.close(); };
     dlg.addEventListener("click", function (e) { if (e.target === dlg || e.target.classList.contains("gs-lb")) dlg.close(); });
     dlg.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowLeft") show(i - 1);
+      if (e.key === "ArrowLeft") show(i - 1, -1);
       if (e.key === "ArrowRight") show(i + 1);
     });
   }

@@ -27,3 +27,9 @@ To add a page, add `pages/NAME.html` and use the same line with `data-gst="NAME"
 Changes go live within a few minutes of pushing.
 
 Contact page: put a Squarespace Form Block in its own section below the Code Block. gst.js moves it into the styled card. Links can pre-select the reason, e.g. `/contact?reason=Events`.
+
+## Wall of Rescues
+
+The Rescues page's photo wall is built from `tools/rescues.json` (names, photos, crop points).
+Edit that file, then run `python3 tools/build-wall.py` to rewrite the wall in `pages/rescues.html`.
+New photos: `python3 tools/wall-images.py images/rescues/wall PHOTO...` makes the web copies (needs `pip install pillow-heif`).
